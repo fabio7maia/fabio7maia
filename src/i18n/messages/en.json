@@ -3,7 +3,9 @@
     "home": "Home",
     "caseStudies": "Case Studies",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "role": "Senior Software Engineer",
@@ -33,5 +35,10 @@
   },
   "meta": {
     "siteName": "Fábio — Senior Software Engineer"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
   }
 }

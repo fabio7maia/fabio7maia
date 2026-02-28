@@ -136,3 +136,69 @@ tests/unit/reading-time.test.ts
 - M2: next-intl routing middleware, base layout (Header + Footer), SEO metadata
 
 ---
+
+## 2026-02-28 — Milestone 2: i18n Routing & Base Layout
+
+### Summary
+
+Full bilingual routing with next-intl, responsive header/footer, locale switcher, SEO metadata foundations, and 404/error pages.
+
+### Changes
+
+- **next-intl setup:** `routing.ts` (defineRouting, pt+en), `request.ts` (getRequestConfig), `navigation.ts` (createNavigation); `middleware.ts` at repo root
+- **next.config.ts:** wrapped with `withNextIntl()` plugin pointing to request config
+- **Root layout:** reads `X-NEXT-INTL-LOCALE` header set by middleware for correct `lang` attr; falls back to `pt` for admin
+- **Locale layout:** `NextIntlClientProvider` with locale + messages; Header + Footer
+- **Header:** sticky, responsive, desktop nav + locale switcher + CTA + hamburger mobile menu
+- **Footer:** social links (LinkedIn, GitHub), copyright, branding
+- **LocaleSwitcher:** client component using `useRouter().replace()` with locale param
+- **MobileMenu:** full-screen overlay, keyboard accessible (Escape closes), focus management, body scroll lock
+- **SEO:** `src/lib/seo.ts` — `buildMetadata()` with canonical, hreflang alternates, OG, Twitter; `personJsonLd()` + `blogPostJsonLd()` for structured data
+- **Homepage:** `generateMetadata()` with locale-specific title/description + JSON-LD Person schema
+- **404 page:** locale-aware not-found with translated messages
+- **Error boundary:** client component error.tsx with retry and error logging
+- **Messages:** added `openMenu`, `closeMenu`, `errors.*` keys to PT+EN
+- **Unit tests:** seo.test.ts (7 tests covering canonical, hreflang, OG locale, JSON-LD)
+
+### Tasks Completed
+
+- 2.1 next-intl setup ✅
+- 2.2 Base layout (Header + Footer + LocaleSwitcher + MobileMenu) ✅
+- 2.3 SEO foundations ✅
+- 2.4 404 and error pages ✅
+
+### Files/Modules Touched
+
+```
+middleware.ts, next.config.ts
+src/i18n/routing.ts, request.ts, navigation.ts
+src/i18n/messages/pt.json, en.json (updated)
+src/app/layout.tsx (updated)
+src/app/(frontend)/[locale]/layout.tsx (updated)
+src/app/(frontend)/[locale]/page.tsx (updated — generateMetadata + JSON-LD)
+src/app/(frontend)/[locale]/not-found.tsx
+src/app/(frontend)/[locale]/error.tsx
+src/components/layout/Header.tsx, Footer.tsx, LocaleSwitcher.tsx, MobileMenu.tsx
+src/lib/seo.ts
+tests/unit/seo.test.ts
+```
+
+### Commands + Outcome
+
+| Command           | Result             |
+| ----------------- | ------------------ |
+| `pnpm type-check` | ✅ pass            |
+| `pnpm lint`       | ✅ pass            |
+| `pnpm test`       | ✅ pass (14 tests) |
+| `pnpm build`      | ✅ pass            |
+
+### Decisions
+
+- **`X-NEXT-INTL-LOCALE` header pattern**: used to propagate locale from middleware to root layout without making root layout locale-specific (admin routes fall back cleanly)
+- **next-intl 3.x navigation**: used `createNavigation` + `defineRouting` pattern (compatible with next-intl 3.26.x; matches v4 migration path)
+
+### Pending / Next Steps
+
+- M3: Landing page sections (Hero, Bento Grid, Case Studies, About, Contact form)
+
+---
