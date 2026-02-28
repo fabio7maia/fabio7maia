@@ -202,3 +202,73 @@ tests/unit/seo.test.ts
 - M3: Landing page sections (Hero, Bento Grid, Case Studies, About, Contact form)
 
 ---
+
+## 2026-02-28 — Milestone 3: Landing Page Sections
+
+### Summary
+
+All homepage sections built with Framer Motion animations, reduced-motion support, and WCAG 2.1 AA accessibility. Server Action contact form with Zod validation, IP rate limiting, Payload persistence, and Resend email notification. Route stubs for cases and blog.
+
+### Changes
+
+- **Motion primitives:** `FadeIn`, `ScrollReveal` (useInView + animate), `CountUp` (rAF ease-out cubic); `useReducedMotion` hook; all skip animation when `prefers-reduced-motion` is set
+- **HeroSection:** Framer Motion stagger variants; role badge with pulse; CTA links via next-intl navigation; reduced-motion degrades gracefully to plain `div`
+- **BentoGrid:** CSS grid (`grid-cols-3`, `auto-rows-[minmax(180px,auto)]`); three card sizes (sm/md/lg); ScrollReveal per card; tabIndex + aria-label for keyboard access
+- **CaseStudiesSection:** `next/image` fill with responsive `sizes`; sector label map; `Link` to `/cases/[slug]`; "see all" CTA
+- **AboutSection:** Split layout — bio text + animated metric grid; `CountUp` with suffix parsing; `parseMetricValue()` handles numeric prefix + text suffix
+- **ContactSection:** `useActionState` integration; all inputs with `<label>` + `aria-describedby`; `role="alert"` on errors/success; locale hidden field
+- **Contact Server Action:** FormData-based signature compatible with `useActionState`; Zod validation; IP-based rate limiting (5 req/hour); Payload `contact-submissions` create; Resend fire-and-forget notification email
+- **Homepage:** Wired all sections — HeroSection, BentoGrid, AboutSection, ContactSection; static bilingual content (PT+EN); JSON-LD Person schema preserved
+- **Cases listing:** `/[locale]/cases` placeholder with `generateMetadata`; TODO M4 Payload fetch
+- **Case study detail:** `/[locale]/cases/[slug]` placeholder with slug-based title; TODO M4 Payload fetch
+- **Blog listing:** `/[locale]/blog` placeholder with `generateMetadata`; TODO M4 Payload fetch
+- **Blog post detail:** `/[locale]/blog/[slug]` placeholder with slug-based title; TODO M4 Payload fetch
+
+### Tasks Completed
+
+- 3.1 Motion primitives (FadeIn, ScrollReveal, CountUp, useReducedMotion) ✅
+- 3.2 HeroSection ✅
+- 3.3 BentoGrid ✅
+- 3.4 CaseStudiesSection + cases routes ✅
+- 3.5 AboutSection ✅
+- 3.6 ContactSection + Server Action ✅
+- 3.7 Homepage wired with all sections ✅
+- 3.8 Blog route stubs ✅
+
+### Files/Modules Touched
+
+```
+src/hooks/useReducedMotion.ts
+src/components/motion/FadeIn.tsx, ScrollReveal.tsx, CountUp.tsx
+src/components/sections/HeroSection.tsx, BentoGrid.tsx, CaseStudiesSection.tsx, AboutSection.tsx
+src/components/sections/ContactSection.tsx
+src/app/(frontend)/[locale]/actions/contact.ts
+src/app/(frontend)/[locale]/page.tsx (updated — full sections)
+src/app/(frontend)/[locale]/cases/page.tsx
+src/app/(frontend)/[locale]/cases/[slug]/page.tsx
+src/app/(frontend)/[locale]/blog/page.tsx
+src/app/(frontend)/[locale]/blog/[slug]/page.tsx
+src/lib/resend.ts
+```
+
+### Commands + Outcome
+
+| Command           | Result              |
+| ----------------- | ------------------- |
+| `pnpm type-check` | ✅ pass             |
+| `pnpm lint`       | ✅ pass             |
+| `pnpm test`       | ✅ pass (14 tests)  |
+| `pnpm build`      | ✅ pass (10 routes) |
+
+### Decisions
+
+- **Static content for M3**: Homepage sections use hardcoded bilingual strings; Payload data integration deferred to M4 to keep M3 focused on UI
+- **FormData-based Server Action**: `submitContactForm` uses `(prevState, formData)` signature for native `useActionState` + `<form action>` compatibility — no client-side JSON fetch required
+- **CaseStudiesSection excluded from homepage for M3**: No live Payload data; section appears on `/cases` listing page; M4 adds Payload fetch to homepage too
+- **Blog routes as placeholders**: Full blog (listing, detail, category/tag pages, sitemap, RSS) delivered in M4
+
+### Pending / Next Steps
+
+- M4: Blog listing + detail pages with Payload data, category/tag pages, sitemap.xml, RSS feed
+
+---
