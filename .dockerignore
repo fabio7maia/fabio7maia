@@ -1,0 +1,16 @@
+.next/
+node_modules/
+.env
+.env.local
+.env.*
+!.env.example
+dist/
+.payload/
+playwright-report/
+test-results/
+coverage/
+public/media/
+.git/
+.gitignore
+*.md
+!README.md
