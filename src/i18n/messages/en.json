@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "home": "Home",
+    "caseStudies": "Case Studies",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "role": "Senior Software Engineer",
+    "cta": {
+      "primary": "View Case Studies",
+      "secondary": "Get in touch"
+    }
+  },
+  "contact": {
+    "title": "Let's talk",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "submit": "Send message",
+    "success": "Message sent successfully!",
+    "error": "An error occurred. Please try again.",
+    "rateLimited": "Too many requests. Please try again later."
+  },
+  "footer": {
+    "copyright": "All rights reserved."
+  },
+  "404": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist.",
+    "back": "Back to home"
+  },
+  "meta": {
+    "siteName": "Fábio — Senior Software Engineer"
+  }
+}
