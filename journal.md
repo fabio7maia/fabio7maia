@@ -76,3 +76,63 @@ README.md
 - M2: next-intl full setup, base layout (Header + Footer), SEO foundations
 
 ---
+
+## 2026-02-28 — Milestone 1: Content Model & CMS Configuration
+
+### Summary
+
+Full Payload CMS content model configured: 8 collections + 1 global, all with i18n (PT+EN), access control, and field definitions matching spec.md.
+
+### Changes
+
+- **Pages collection:** block-based content system (Hero, BentoGrid, TextBlock, CaseStudiesPreview, AboutBlock, ContactBlock); PT+EN localized; draft/published status; SEO meta group
+- **CaseStudies collection:** challenge/solution/results (Lexical richText); metrics array; tech stack array; cover image upload; sector enum; featured flag; PT+EN localized
+- **Posts collection:** richText body (Lexical); category + tags relationships; reading time auto-calculated via `beforeChange` hook; cover image; publishedAt; draft/published
+- **Categories collection:** name (localized), slug — used as blog taxonomy
+- **Tags collection:** name (localized), slug — used as blog taxonomy
+- **ContactSubmissions collection:** public create access; admin read/update/delete; status field (new/read/archived)
+- **SiteSettings global:** social links, navigation array, footer config, favicon, default OG image — all PT+EN
+- **Blocks:** 6 block types in `src/blocks/` (Hero, BentoGrid, TextBlock, CaseStudiesPreview, AboutBlock, ContactBlock)
+- **Reading time utility:** `src/lib/reading-time.ts` — word count from Lexical JSON or string content
+- **Unit tests:** reading-time.test.ts (6 tests covering all edge cases)
+
+### Tasks Completed
+
+- 1.1 Pages collection ✅
+- 1.2 Case Studies collection ✅
+- 1.3 Blog Posts + reading time hook ✅
+- 1.4 Contact Submissions ✅
+- 1.5 Categories + Tags ✅
+- 1.6 Admin UI (descriptions, defaultColumns) ✅
+- 1.7 Site Settings global ✅
+
+### Files/Modules Touched
+
+```
+src/payload.config.ts (updated)
+src/collections/Pages.ts, CaseStudies.ts, Posts.ts, Categories.ts, Tags.ts, ContactSubmissions.ts
+src/blocks/Hero.ts, BentoGrid.ts, TextBlock.ts, CaseStudiesPreview.ts, AboutBlock.ts, ContactBlock.ts
+src/globals/SiteSettings.ts
+src/lib/reading-time.ts
+tests/unit/reading-time.test.ts
+```
+
+### Commands + Outcome
+
+| Command           | Result            |
+| ----------------- | ----------------- |
+| `pnpm type-check` | ✅ pass           |
+| `pnpm lint`       | ✅ pass           |
+| `pnpm test`       | ✅ pass (7 tests) |
+| `pnpm build`      | ✅ pass           |
+
+### Decisions
+
+- No seed data scripts in M1 — seed content will be added via admin panel after DB is provisioned on Railway (simpler, no migration complexity)
+- Admin UI customization done via `admin.description` and `defaultColumns` fields; no custom React components needed at M1 stage
+
+### Pending / Next Steps
+
+- M2: next-intl routing middleware, base layout (Header + Footer), SEO metadata
+
+---
