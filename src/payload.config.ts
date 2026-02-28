@@ -5,6 +5,13 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
+import { CaseStudies } from './collections/CaseStudies'
+import { Posts } from './collections/Posts'
+import { Categories } from './collections/Categories'
+import { Tags } from './collections/Tags'
+import { ContactSubmissions } from './collections/ContactSubmissions'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -14,11 +21,11 @@ export default buildConfig({
     user: Users.slug,
     meta: {
       titleSuffix: '— Fábio Admin',
-      description: 'CMS for Fábio personal landing page',
+      description: 'Content management for Fábio personal site',
     },
   },
-  collections: [Users, Media],
-  globals: [],
+  collections: [Users, Media, Pages, CaseStudies, Posts, Categories, Tags, ContactSubmissions],
+  globals: [SiteSettings],
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL ?? '',
