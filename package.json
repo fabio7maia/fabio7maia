@@ -2,6 +2,7 @@
   "name": "fabio-landing",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Premium personal landing page — Next.js 15 + Payload CMS 3.x",
   "engines": {
     "node": ">=20.0.0",

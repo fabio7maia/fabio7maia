@@ -1,2 +1,3 @@
 #\!/bin/sh
-pnpm run lint-staged 2>/dev/null || true
+# Run format check before commit
+pnpm format:check
