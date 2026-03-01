@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { routing } from '../../../i18n/routing'
 import { Header } from '../../../components/layout/Header'
 import { Footer } from '../../../components/layout/Footer'
+import { CommandPalette } from '../../../components/layout/CommandPalette'
 
 type Props = {
   children: ReactNode
@@ -29,6 +30,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <Header />
       <main id="main-content">{children}</main>
       <Footer />
+      <CommandPalette />
     </NextIntlClientProvider>
   )
 }

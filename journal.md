@@ -311,3 +311,38 @@ Fully functional bilingual blog with Payload data fetching, Lexical rich-text re
 - M5: Command palette (⌘K / Ctrl+K), keyboard navigation audit
 
 ---
+
+## 2026-03-01 — Milestone 5: Command Palette & Navigation
+
+### Summary
+
+`⌘K` / `Ctrl+K` command palette with instant navigation, live Payload search, full keyboard control, and ARIA accessibility. Uses `cmdk` + `createPortal` for correct z-index stacking, with a `CustomEvent` bus between the Header trigger and the palette.
+
+### Changes
+
+- **`src/app/api/search/route.ts`**: search endpoint — queries Payload posts (by `title like q`, published) and case studies; returns `SearchResult[]`; min 2-char threshold
+- **`src/components/layout/CommandPalette.tsx`**: portal-rendered dialog; ⌘K / Ctrl+K toggle; `cmdk` `Command + Command.List`; debounced `fetch` to `/api/search`; `useLocale()` + `useTranslations('commandPalette')`; Escape closes; navigation via `next/navigation` `useRouter`
+- **`src/components/layout/CommandPaletteTrigger.tsx`**: Header trigger button; fires `cmdk:open` CustomEvent; uses `useTranslations('commandPalette')`; `aria-keyshortcuts` attribute
+- **`src/components/layout/Header.tsx`**: imports `CommandPaletteTrigger`, renders it in the right-side action row
+- **`src/app/(frontend)/[locale]/layout.tsx`**: imports and renders `<CommandPalette />` (portal target at body level)
+- **`src/i18n/messages/pt.json`** + **`en.json`**: `commandPalette` namespace added (trigger, placeholder, noResults, loading, navigation, results, home, blog, caseStudies, contact, post, caseStudy)
+
+### Tasks Completed
+
+- 5.1 Command palette (⌘K) with navigation + live search ✅
+- 5.2 Keyboard navigation: trigger, Escape, arrow keys (cmdk built-in), aria-modal ✅
+
+### Commands + Outcome
+
+| Command           | Result              |
+| ----------------- | ------------------- |
+| `pnpm type-check` | ✅ pass             |
+| `pnpm lint`       | ✅ pass             |
+| `pnpm test`       | ✅ pass (14 tests)  |
+| `pnpm build`      | ✅ pass (15 routes) |
+
+### Pending / Next Steps
+
+- M6: Umami analytics, performance, security hardening, accessibility audit, error monitoring, production deploy
+
+---

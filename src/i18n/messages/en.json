@@ -40,5 +40,19 @@
     "title": "Something went wrong",
     "description": "An unexpected error occurred. Please try again.",
     "retry": "Try again"
+  },
+  "commandPalette": {
+    "trigger": "Search",
+    "placeholder": "Search pages, articles...",
+    "noResults": "No results.",
+    "loading": "Loading...",
+    "navigation": "Navigation",
+    "results": "Results",
+    "home": "Home",
+    "blog": "Blog",
+    "caseStudies": "Case Studies",
+    "contact": "Contact",
+    "post": "Article",
+    "caseStudy": "Case Study"
   }
 }

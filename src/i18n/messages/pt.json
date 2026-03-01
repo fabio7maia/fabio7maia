@@ -40,5 +40,19 @@
     "title": "Algo correu mal",
     "description": "Ocorreu um erro inesperado. Por favor tente novamente.",
     "retry": "Tentar novamente"
+  },
+  "commandPalette": {
+    "trigger": "Pesquisar",
+    "placeholder": "Pesquisar páginas, artigos...",
+    "noResults": "Sem resultados.",
+    "loading": "A carregar...",
+    "navigation": "Navegação",
+    "results": "Resultados",
+    "home": "Início",
+    "blog": "Blog",
+    "caseStudies": "Casos de Estudo",
+    "contact": "Contacto",
+    "post": "Artigo",
+    "caseStudy": "Caso de Estudo"
   }
 }

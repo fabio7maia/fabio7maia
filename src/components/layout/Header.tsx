@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '../../i18n/navigation'
 import { LocaleSwitcher } from './LocaleSwitcher'
 import { MobileMenu } from './MobileMenu'
+import { CommandPaletteTrigger } from './CommandPaletteTrigger'
 
 export function Header() {
   const t = useTranslations('nav')
@@ -44,8 +45,9 @@ export function Header() {
           ))}
         </ul>
 
-        {/* Right side: locale switcher + CTA + mobile toggle */}
+        {/* Right side: search + locale switcher + CTA + mobile toggle */}
         <div className="flex items-center gap-3">
+          <CommandPaletteTrigger />
           <div className="hidden md:block">
             <LocaleSwitcher />
           </div>
