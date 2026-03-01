@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import { UmamiScript } from '../components/analytics/UmamiScript'
 import './globals.css'
+// Note: Use next/font/google in production when network access is available.
+// The globals.css --font-sans variable falls back to system-ui sans-serif.
 
 export const metadata: Metadata = {
   title: {
@@ -20,7 +23,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        {children}
+        <UmamiScript />
+      </body>
     </html>
   )
 }

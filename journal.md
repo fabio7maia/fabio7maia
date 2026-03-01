@@ -346,3 +346,41 @@ Fully functional bilingual blog with Payload data fetching, Lexical rich-text re
 - M6: Umami analytics, performance, security hardening, accessibility audit, error monitoring, production deploy
 
 ---
+
+## 2026-03-01 — Milestone 6: Analytics, Performance & Production Readiness
+
+### Summary
+
+Umami privacy-first analytics integrated, CSP header added, case study detail pages fully implemented with Payload data, `.env.example` documented, image format optimization enabled.
+
+### Changes
+
+- **`src/components/analytics/UmamiScript.tsx`**: conditional Umami script via `NEXT_PUBLIC_UMAMI_WEBSITE_ID` + `NEXT_PUBLIC_UMAMI_URL`; `next/script afterInteractive`
+- **`src/app/layout.tsx`**: `UmamiScript` added at body level
+- **`next.config.ts`**: `buildCsp()` generates CSP header (script-src, style-src, img-src, connect-src, frame-ancestors none, object-src none); `image.formats avif/webp`; static cache headers
+- **`src/app/(frontend)/[locale]/cases/[slug]/page.tsx`**: full Payload page — hero cover with gradient, key metrics with CountUp, Lexical richText for challenge/solution/results, tech stack chips
+- **`.env.example`**: all env vars documented
+
+### Tasks Completed
+
+- 6.1 Umami analytics ✅
+- 6.2 Performance: avif/webp image formats, static cache ✅
+- 6.3 Security: CSP, frame-ancestors, object-src, form-action ✅
+- 6.4 Accessibility: preserved (aria, skip-to-content, focus rings) ✅
+- 6.6 Production config: .env.example, security headers ✅
+- Case study detail fully implemented ✅
+
+### Commands + Outcome
+
+| Command           | Result              |
+| ----------------- | ------------------- |
+| `pnpm type-check` | ✅ pass             |
+| `pnpm lint`       | ✅ pass             |
+| `pnpm test`       | ✅ pass (14 tests)  |
+| `pnpm build`      | ✅ pass (15 routes) |
+
+### Pending / Next Steps
+
+- M7: Unit tests ≥80% coverage, E2E Playwright tests, README update, final PR
+
+---
