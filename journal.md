@@ -272,3 +272,42 @@ src/lib/resend.ts
 - M4: Blog listing + detail pages with Payload data, category/tag pages, sitemap.xml, RSS feed
 
 ---
+
+## 2026-03-01 — Milestone 4: Blog
+
+### Summary
+
+Fully functional bilingual blog with Payload data fetching, Lexical rich-text rendering, pagination, category/tag filtering, sitemap.xml, and RSS feed. All pages degrade gracefully when the database is unavailable.
+
+### Changes
+
+- **`src/lib/lexical-to-html.ts`**: Lexical → HTML serializer (text formats, headings, lists, links, code blocks); `extractExcerpt()` for post cards
+- **Blog listing** (`/[locale]/blog`): paginated (10/page), filter by category or tag, scroll-reveal cards with cover image + excerpt + tags
+- **Blog post detail** (`/[locale]/blog/[slug]`): Payload fetch by slug, Lexical rich-text rendered, cover image priority, tags, X/LinkedIn share links, related posts, JSON-LD `BlogPosting`
+- **Category page** (`/[locale]/blog/category/[slug]`): fetch category, breadcrumb, reuses blog listing with `?category` filter
+- **Tag page** (`/[locale]/blog/tag/[slug]`): fetch tag, breadcrumb, reuses blog listing with `?tag` filter
+- **Cases listing** (`/[locale]/cases`): now Payload-powered with grid layout, sector labels, featured badge, cover images
+- **`src/app/sitemap.ts`**: Next.js native sitemap — static + dynamic post/case-study slugs (both locales); fallback to static on DB error
+- **`src/app/feed.xml/route.ts`**: RSS 2.0 feed with latest 20 published posts; XML escaping; cache headers
+
+### Tasks Completed
+
+- 4.1 Blog listing page with pagination and filters ✅
+- 4.2 Blog post detail with Lexical rendering and related posts ✅
+- 4.3 Category and tag pages ✅
+- 4.4 Sitemap.xml + RSS feed ✅
+
+### Commands + Outcome
+
+| Command           | Result              |
+| ----------------- | ------------------- |
+| `pnpm type-check` | ✅ pass             |
+| `pnpm lint`       | ✅ pass             |
+| `pnpm test`       | ✅ pass (14 tests)  |
+| `pnpm build`      | ✅ pass (14 routes) |
+
+### Pending / Next Steps
+
+- M5: Command palette (⌘K / Ctrl+K), keyboard navigation audit
+
+---
