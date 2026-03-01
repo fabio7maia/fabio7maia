@@ -384,3 +384,58 @@ Umami privacy-first analytics integrated, CSP header added, case study detail pa
 - M7: Unit tests ≥80% coverage, E2E Playwright tests, README update, final PR
 
 ---
+
+## 2026-03-01 — Milestone 7: Tests, Coverage & Documentation
+
+### Summary
+
+Comprehensive test suite implemented: 39 unit tests at 97.23% statement coverage (above 80% threshold), plus 6 Playwright E2E test suites covering all critical user flows. README updated with accurate env vars and full testing documentation.
+
+### Changes
+
+- **`tests/unit/lexical-to-html.test.ts`** (20 tests): covers `serializeLexicalToHTML` (null/empty, paragraph, all text formats, headings, lists, links, code blocks, HR, escaping) and `extractExcerpt` (null, short, word-boundary truncation, multi-paragraph)
+- **`tests/unit/use-reduced-motion.test.ts`** (3 tests): hook tested via `React.createElement` + `createRoot` + `act` (no `@testing-library/react`); tests: false when not active, true when active, reacts to `_fire()` MQL change events
+- **`tests/unit/resend.test.ts`** (2 tests): `vi.mock('resend')` singleton tests — returns instance when API key set, returns same reference on repeat calls
+- **`tests/e2e/homepage.spec.ts`**: homepage loads PT/EN, redirects `/` → `/pt`, JSON-LD structured data, accessible page structure, contact anchor
+- **`tests/e2e/navigation.spec.ts`**: PT↔EN locale switching, `aria-pressed` correctness, nav links, logo link
+- **`tests/e2e/blog.spec.ts`**: blog listing PT/EN, 404 for unknown post, category/tag filter pages, locale persistence on page switch
+- **`tests/e2e/contact.spec.ts`**: form fields visible PT/EN, labels in both locales, fills form fields
+- **`tests/e2e/command-palette.spec.ts`**: trigger button visible, ⌘K / Ctrl+K opens, Escape closes, click-to-open, navigation items shown, `aria-keyshortcuts`
+- **`tests/e2e/not-found.spec.ts`**: 404 shows PT/EN localized content, back link navigates home, header still visible
+- **`tests/e2e/accessibility.spec.ts`**: no images without alt, keyboard focusable, form labels, single h1, meta viewport, security headers, RSS feed, sitemap
+- **`README.md`**: fixed `DATABASE_URL` → `DATABASE_URI`, removed non-existent SENTRY_DSN, added comprehensive Testing section
+
+### Tasks Completed
+
+- 7.1 Unit tests ≥80% coverage ✅ (97.23% statements, 80% branches, 100% functions)
+- 7.2 E2E Playwright test suites ✅ (6 spec files, ~40 tests)
+- 7.3 README updated ✅
+- 7.4 All commits on `claude/implement-milestones-7KWLo` ✅
+
+### Coverage Report
+
+```
+All files          |   97.23 |       80 |     100 |   97.23
+ hooks             |     100 |     100  |     100 |     100
+  useReducedMotion |     100 |     100  |     100 |     100
+ lib               |   97.07 |   78.94  |     100 |   97.07
+  lexical-to-html  |   97.01 |   72.34  |     100 |   97.01
+  reading-time     |    86.2 |   92.85  |     100 |    86.2
+  resend           |     100 |     100  |     100 |     100
+  seo              |     100 |   84.61  |     100 |     100
+```
+
+### Commands + Outcome
+
+| Command              | Result                           |
+| -------------------- | -------------------------------- |
+| `pnpm type-check`    | ✅ pass                          |
+| `pnpm lint`          | ✅ pass                          |
+| `pnpm test`          | ✅ pass (39 tests, 6 files)      |
+| `pnpm test:coverage` | ✅ pass (97.23% stmts, ≥80% all) |
+
+### Pending / Next Steps
+
+- Final PR opened — all milestones M0–M7 complete
+
+---
