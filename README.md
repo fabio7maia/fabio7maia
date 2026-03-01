@@ -90,7 +90,7 @@ Admin: [http://localhost:3000/admin](http://localhost:3000/admin)
 
 | Variable                       | Required | Description                                  |
 | ------------------------------ | -------- | -------------------------------------------- |
-| `DATABASE_URL`                 | ✅       | PostgreSQL connection string                 |
+| `DATABASE_URI`                 | ✅       | PostgreSQL connection string                 |
 | `PAYLOAD_SECRET`               | ✅       | Payload CMS encryption secret (min 32 chars) |
 | `NEXT_PUBLIC_SITE_URL`         | ✅       | Public base URL of the site                  |
 | `RESEND_API_KEY`               | ✅       | Resend API key for transactional email       |
@@ -98,9 +98,10 @@ Admin: [http://localhost:3000/admin](http://localhost:3000/admin)
 | `NOTIFICATION_EMAIL`           | ✅       | Email to receive contact form notifications  |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | ❌       | Umami analytics website ID                   |
 | `NEXT_PUBLIC_UMAMI_URL`        | ❌       | Umami instance URL                           |
-| `SENTRY_DSN`                   | ❌       | Sentry error tracking DSN                    |
 
 Set these in Railway via the environment variable UI. For local dev, use `.env.local`.
+
+See `.env.example` for a template with all variables and example values.
 
 ---
 
@@ -157,3 +158,39 @@ Access the Payload admin panel at `/admin`. Create your first admin user on firs
 **Globals:**
 
 - **Site Settings** — Site-wide configuration (title, social links, navigation)
+
+---
+
+## Testing
+
+### Unit tests
+
+```bash
+pnpm test              # Run all unit tests
+pnpm test:coverage     # Run with v8 coverage report (threshold: 80%)
+```
+
+Coverage scope: `src/lib/**`, `src/utils/**`, `src/hooks/**`
+
+### E2E tests (Playwright)
+
+Requires a running application (or `pnpm build && pnpm start`).
+
+```bash
+pnpm test:e2e          # Run all Playwright tests (headless)
+pnpm test:e2e:ui       # Run with Playwright UI mode
+```
+
+E2E tests cover:
+
+- Homepage load in PT and EN locales
+- Locale switching (PT ↔ EN)
+- Navigation (blog, case studies, contact)
+- Contact form rendering and validation
+- Command palette (keyboard shortcut ⌘K / Ctrl+K)
+- 404 not-found page
+- Accessibility (heading hierarchy, alt texts, focus management)
+- Security headers (CSP, X-Frame-Options, HSTS, etc.)
+- RSS feed (`/feed.xml`) and sitemap (`/sitemap.xml`)
+
+Set `PLAYWRIGHT_BASE_URL` to run against a non-localhost server.
