@@ -1,0 +1,3 @@
+#\!/bin/sh
+# Run format check before commit
+pnpm format:check

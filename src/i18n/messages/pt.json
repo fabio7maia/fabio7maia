@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "Início",
+    "caseStudies": "Casos de Estudo",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
+  },
+  "hero": {
+    "role": "Senior Software Engineer",
+    "cta": {
+      "primary": "Ver Casos de Estudo",
+      "secondary": "Entrar em contacto"
+    }
+  },
+  "contact": {
+    "title": "Vamos conversar",
+    "name": "Nome",
+    "email": "Email",
+    "subject": "Assunto",
+    "message": "Mensagem",
+    "submit": "Enviar mensagem",
+    "success": "Mensagem enviada com sucesso!",
+    "error": "Ocorreu um erro. Tente novamente.",
+    "rateLimited": "Demasiados pedidos. Tente mais tarde."
+  },
+  "footer": {
+    "copyright": "Todos os direitos reservados."
+  },
+  "404": {
+    "title": "Página não encontrada",
+    "description": "A página que procura não existe.",
+    "back": "Voltar ao início"
+  },
+  "meta": {
+    "siteName": "Fábio — Senior Software Engineer"
+  },
+  "errors": {
+    "title": "Algo correu mal",
+    "description": "Ocorreu um erro inesperado. Por favor tente novamente.",
+    "retry": "Tentar novamente"
+  },
+  "commandPalette": {
+    "trigger": "Pesquisar",
+    "placeholder": "Pesquisar páginas, artigos...",
+    "noResults": "Sem resultados.",
+    "loading": "A carregar...",
+    "navigation": "Navegação",
+    "results": "Resultados",
+    "home": "Início",
+    "blog": "Blog",
+    "caseStudies": "Casos de Estudo",
+    "contact": "Contacto",
+    "post": "Artigo",
+    "caseStudy": "Caso de Estudo"
+  }
+}
