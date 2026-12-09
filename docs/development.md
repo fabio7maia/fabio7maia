@@ -10,6 +10,7 @@ adds what the project's blocks need.
 ```bash
 pnpm install
 cp apps/site/.env.example apps/site/.env
+cp apps/web/.env.example apps/web/.env
 pnpm dev
 ```
 
@@ -20,3 +21,9 @@ pnpm dev
 | Script | What it does |
 |---|---|
 | `pnpm -C apps/site env:example` | Regenerate `.env.example` from the environment schema |
+
+### web (`apps/web`)
+
+| Script | What it does |
+|---|---|
+| `pnpm -C apps/web env:example` | Regenerate `.env.example` from the environment schema |

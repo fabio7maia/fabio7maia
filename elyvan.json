@@ -11,6 +11,11 @@
 			"name": "site",
 			"template": "astro",
 			"path": "apps/site"
+		},
+		{
+			"name": "web",
+			"template": "nextjs",
+			"path": "apps/web"
 		}
 	],
 	"packages": [
@@ -25,12 +30,17 @@
 			"id": "env",
 			"target": "app",
 			"app": "site"
+		},
+		{
+			"id": "env",
+			"target": "app",
+			"app": "web"
 		}
 	],
 	"ai": {
 		"level": "standard",
 		"agents": ["claude-code", "codex", "copilot"],
-		"skills": ["astro-site", "elyvan-cli", "monorepo", "project-conventions"],
+		"skills": ["astro-site", "elyvan-cli", "monorepo", "nextjs-app", "project-conventions"],
 		"prompts": ["adr", "framing", "plan", "pr", "readiness", "spec"]
 	}
 }

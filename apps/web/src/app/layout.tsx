@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export const metadata: Metadata = {
+	title: "web",
+};
+
+type Props = {
+	readonly children: ReactNode;
+};
+
+export default function RootLayout({ children }: Props): ReactNode {
+	return (
+		<html lang="en">
+			<body>{children}</body>
+		</html>
+	);
+}
