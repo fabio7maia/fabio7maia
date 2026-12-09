@@ -534,3 +534,21 @@ textarea {
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
+
+.editorial-button-header {
+	white-space: nowrap;
+}
+
+@media (width <= 36rem) {
+	.editorial-header-inner {
+		flex-wrap: wrap;
+		padding-block: 0.75rem;
+		row-gap: 0.5rem;
+	}
+
+	.editorial-nav {
+		order: 3;
+		flex-basis: 100%;
+		margin: 0;
+	}
+}
