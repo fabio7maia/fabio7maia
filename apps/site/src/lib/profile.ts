@@ -6,22 +6,26 @@ export const profileLinks = [
 export const pillars = [
 	{
 		name: "Engineering",
+		icon: "engineering",
 		description: "Desenvolvimento de software, arquitetura, qualidade e boas práticas.",
 	},
 	{
 		name: "Artificial Intelligence",
+		icon: "ai",
 		description: "Agentes, automação, experimentação e IA aplicada a problemas reais.",
 	},
 	{
 		name: "Product & Innovation",
+		icon: "product",
 		description: "Transformar ideias em produtos, ferramentas e soluções úteis.",
 	},
 	{
 		name: "Knowledge Sharing",
+		icon: "sharing",
 		description:
 			"Partilhar conhecimento, apoiar outros profissionais e contribuir para a comunidade.",
 	},
-];
+] as const;
 
 export const projects = [
 	{
