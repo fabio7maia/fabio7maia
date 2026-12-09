@@ -1,0 +1,11 @@
+{
+	"name": "fabio7maia-site",
+	"compatibility_date": "2026-12-09",
+	"compatibility_flags": ["nodejs_compat"],
+	"env": {
+		"production": {
+			"name": "fabio7maia-site",
+			"services": [{ "binding": "BLOG_WEB", "service": "fabio7maia-web" }]
+		}
+	}
+}

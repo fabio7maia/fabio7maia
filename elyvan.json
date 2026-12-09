@@ -23,6 +23,11 @@
 			"name": "config",
 			"block": "config",
 			"path": "packages/config"
+		},
+		{
+			"name": "domain",
+			"block": "domain",
+			"path": "packages/domain"
 		}
 	],
 	"blocks": [

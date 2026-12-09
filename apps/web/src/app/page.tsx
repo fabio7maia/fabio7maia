@@ -1,10 +1,5 @@
-import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
 
-export default function Home(): ReactNode {
-	return (
-		<main>
-			<h1>web</h1>
-			<p>Edit src/app/page.tsx to get started.</p>
-		</main>
-	);
+export default function Home(): never {
+	redirect("/editorial");
 }

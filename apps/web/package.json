@@ -5,24 +5,38 @@
 	"type": "module",
 	"scripts": {
 		"dev": "next dev --port 3001",
-		"build": "next build",
-		"start": "next start",
+		"build": "opennextjs-cloudflare build",
+		"start": "opennextjs-cloudflare preview",
 		"check": "biome check . && pnpm env:example --check",
 		"typecheck": "next typegen && tsc --noEmit",
 		"env:example": "node scripts/env-example.ts",
-		"test": "node --test"
+		"test": "node --test",
+		"db:migrate:local": "wrangler d1 migrations apply DB --local",
+		"db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+		"auth:editor": "node scripts/auth-editor.ts",
+		"auth:client": "node scripts/auth-client.ts",
+		"deploy": "opennextjs-cloudflare deploy"
 	},
 	"dependencies": {
+		"@better-auth/oauth-provider": "catalog:",
+		"@fabio7maia/domain": "workspace:*",
+		"@modelcontextprotocol/sdk": "catalog:",
+		"@opennextjs/cloudflare": "catalog:",
+		"better-auth": "catalog:",
+		"drizzle-orm": "catalog:",
 		"next": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
+		"@cloudflare/workers-types": "catalog:",
 		"@fabio7maia/config": "workspace:*",
 		"@types/node": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
-		"typescript": "catalog:"
+		"drizzle-kit": "catalog:",
+		"typescript": "catalog:",
+		"wrangler": "catalog:"
 	}
 }

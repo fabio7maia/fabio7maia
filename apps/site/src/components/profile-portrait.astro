@@ -1,0 +1,17 @@
+---
+interface Props {
+	earliest?: boolean;
+}
+
+const { earliest = false } = Astro.props;
+---
+
+<figure class="portrait">
+	<img
+		src="/fabio-maia.jpg"
+		alt="Retrato de Fábio Maia"
+		width="200"
+		height="200"
+		fetchpriority={earliest ? "high" : undefined}
+	/>
+</figure>

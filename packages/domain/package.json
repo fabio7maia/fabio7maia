@@ -1,0 +1,24 @@
+{
+	"name": "@fabio7maia/domain",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./markdown": "./src/markdown.ts"
+	},
+	"scripts": {
+		"check": "biome check .",
+		"typecheck": "tsc --noEmit",
+		"test": "node --test"
+	},
+	"dependencies": {
+		"zod": "catalog:",
+		"markdown-it": "catalog:"
+	},
+	"devDependencies": {
+		"@fabio7maia/config": "workspace:*",
+		"typescript": "catalog:",
+		"@types/markdown-it": "catalog:"
+	}
+}

@@ -6,14 +6,16 @@
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
-		"start": "node --env-file-if-exists=.env dist/server/entry.mjs",
+		"start": "astro preview",
 		"check": "biome check . && pnpm env:example --check",
 		"typecheck": "astro check",
 		"env:example": "node scripts/env-example.ts",
-		"test": "node --test"
+		"test": "node --test",
+		"build:production": "CLOUDFLARE_ENV=production astro build"
 	},
 	"dependencies": {
-		"@astrojs/node": "catalog:",
+		"@astrojs/cloudflare": "catalog:",
+		"@fabio7maia/domain": "workspace:*",
 		"astro": "catalog:",
 		"zod": "catalog:"
 	},
@@ -21,6 +23,7 @@
 		"@astrojs/check": "catalog:",
 		"@fabio7maia/config": "workspace:*",
 		"@types/node": "catalog:",
-		"typescript": "catalog:"
+		"typescript": "catalog:",
+		"wrangler": "catalog:"
 	}
 }

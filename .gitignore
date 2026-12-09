@@ -4,6 +4,8 @@ node_modules
 # Build output
 dist
 .next
+.open-next
+.wrangler
 .astro
 .expo
 expo-env.d.ts
@@ -18,6 +20,8 @@ playwright-report
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
 
 # System and logs
 .DS_Store

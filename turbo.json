@@ -3,7 +3,8 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
-			"outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
+			"outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**", ".open-next/**"],
+			"env": ["BLOG_WEB_URL", "BETTER_AUTH_URL"]
 		},
 		"check": {},
 		"typecheck": {},

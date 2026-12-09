@@ -1,0 +1,8 @@
+# @fabio7maia/domain
+
+Shared domain types and Zod schemas for every app of the workspace.
+
+- Put entities, value objects and validation schemas here; export them from `src/index.ts`.
+- No Node, DOM or React Native APIs: every runtime (Fastify, Next.js, Astro, Expo) imports it.
+- Use it from an app: add `"@fabio7maia/domain": "workspace:*"` to its `dependencies` and run
+  `pnpm install`. The package is consumed as TypeScript source; there is no build step.
