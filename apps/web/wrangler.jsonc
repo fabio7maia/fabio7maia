@@ -1,0 +1,19 @@
+{
+	"name": "fabio7maia-web",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-09",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "fabio7maia-blog",
+			"database_id": "c60822d7-68ff-4303-8657-a448b25eb043",
+			"preview_database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "drizzle"
+		}
+	]
+}

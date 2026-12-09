@@ -1,8 +1,0 @@
-.next/
-node_modules/
-dist/
-.payload/
-src/payload-types.ts
-pnpm-lock.yaml
-playwright-report/
-test-results/

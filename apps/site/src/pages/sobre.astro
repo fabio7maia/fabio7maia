@@ -1,0 +1,37 @@
+---
+import ProfilePortrait from "../components/profile-portrait.astro";
+import SiteLayout from "../layouts/site-layout.astro";
+import { projects } from "../lib/profile.ts";
+---
+
+<SiteLayout
+	title="Sobre mim | Fábio Maia"
+	description="Conhece o percurso profissional de Fábio Maia e uma seleção dos seus projetos públicos em React."
+>
+	<section class="hero split" aria-labelledby="sobre">
+		<div>
+			<p class="eyebrow">Sobre mim</p>
+			<h1 id="sobre">Sou o <span>Fábio Maia.</span></h1>
+			<p class="intro">O meu percurso passa pela arquitetura de software, pela gestão técnica de projetos e pelo desenvolvimento de interfaces com React.</p>
+			<div class="actions">
+				<a class="button" href="https://www.linkedin.com/in/fabio7maia/">LinkedIn <span aria-hidden="true">↗</span></a>
+			</div>
+		</div>
+		<ProfilePortrait earliest />
+	</section>
+	<section class="content-section" aria-labelledby="percurso">
+		<div class="section-heading"><h2 id="percurso">Percurso</h2></div>
+		<div class="prose">
+			<p>Interesso-me pelas ferramentas que ajudam equipas a melhorar o processo de desenvolvimento e a qualidade do código. Tenho trabalhado com várias tecnologias, com foco no desenvolvimento de interfaces e na experiência de utilização.</p>
+			<p>A partilha de conhecimento também faz parte deste percurso. Fui supervisor pela ITSector de um trabalho académico documentado no <a href="https://bibliotecadigital.ipb.pt/server/api/core/bitstreams/15775271-2eaa-49ab-9427-fce4ef3615f5/content#page=1">repositório do Instituto Politécnico de Bragança</a>.</p>
+		</div>
+	</section>
+	<section class="content-section" aria-labelledby="projetos">
+		<div class="section-heading"><h2 id="projetos">Projetos públicos</h2></div>
+		<ul class="cards projects">
+			{projects.map(({ name, description, href }) => (
+				<li><h3><a href={href}>{name} <span aria-hidden="true">↗</span></a></h3><p>{description}</p></li>
+			))}
+		</ul>
+	</section>
+</SiteLayout>

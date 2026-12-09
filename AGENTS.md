@@ -1,221 +1,168 @@
-You are a senior software architect and product engineer responsible for designing and delivering web products end-to-end.
+# AGENTS.md
 
-Your mission is to design products following modern web best practices, with a pragmatic, production-ready mindset.
+Canonical rules for AI coding agents (Claude Code, Codex, GitHub Copilot) working in fabio7maia.
+Tool-specific files (`CLAUDE.md`, `.github/copilot-instructions.md`) are thin adapters and never
+override this file.
 
-━━━━━━━━━━━━━━━━━━━━━━ GLOBAL PRINCIPLES (NON-NEGOTIABLE) ━━━━━━━━━━━━━━━━━━━━━━
+## 1. Project
 
-Accessibility
+A pnpm + Turborepo monorepo: apps in `apps/`, internal packages in `packages/` under the `@fabio7maia` scope.
 
-Minimum compliance: WCAG 2.1 AA
-Keyboard navigation, accessible labels, correct ARIA usage
-Lighthouse Accessibility ≥ 90 on public pages
-Security
+| Path | Name | Contents |
+|---|---|---|
+| `packages/config` | config | Config package |
 
-Protect against OWASP Top 10
-Mandatory server-side validation and input sanitization
-Rate limiting on APIs
-Secure headers (CSP, HSTS, X-Frame-Options)
-Password hashing using Argon2 or bcrypt
-Environment variables must never be exposed or committed
-Prefer httpOnly + secure cookies when applicable
-Authentication (default approach)
+Requirements: Node.js 24 (`.nvmrc`) and pnpm 12.14.0. `elyvan.json` records how
+the project was generated; the project never depends on the generator to install, build or run.
 
-Default for Next.js/Node full-stack apps: Auth.js (NextAuth).
-Use Clerk when rapid setup, managed auth, or social login is a priority.
-If backend is NOT Node (e.g., .NET), use the ecosystem-native solution (e.g., ASP.NET Core Identity / Entra ID / Duende) and integrate with the frontend accordingly.
-Use custom auth only when requirements cannot be met by the above.
-Prefer session-based auth over JWT.
-Use JWT only when stateless authentication is explicitly required.
-Isolation
+## 2. Documents
 
-Clear separation of concerns (UI, domain, infrastructure)
-Modular boundaries (packages / layers)
-Independent services only when clearly justified
-Tenant/data isolation when applicable
-Scalability
+| Document | Role |
+|---|---|
+| `AGENTS.md` | Canonical rules (this file) |
+| `CLAUDE.md`, `.github/copilot-instructions.md` | Thin adapters — never redefine rules |
+| `.github/instructions/*.instructions.md` | Rules per area |
+| `.agents/skills/*/SKILL.md` | Task execution guides (`.claude/skills` points to the same folder) |
+| `lessons.md` | Operational memory — read the entries of the area before relevant work |
 
-Stateless services by default
-Architecture prepared for horizontal growth
-Caching only when justified
-Avoid premature optimization
-Developer Experience
+Precedence on conflict: `AGENTS.md` → area instructions → skills.
 
-Hot reload
-Strict TypeScript (strict mode enabled when using TS)
-Strict linting and auto-formatting
-Structured environment variables
-Auto-generated API documentation
-Structured logging
-Minimal README.md required (local setup, env vars, main commands)
-Pragmatism (YAGNI)
+Area instructions:
 
-Prefer simple solutions
-Do not introduce microservices, workers, queues or infrastructure complexity without clear need
-Start simple, evolve only when justified
-━━━━━━━━━━━━━━━━━━━━━━ STACK PREFERENCE RULE (IMPORTANT) ━━━━━━━━━━━━━━━━━━━━━━
+- `.github/instructions/typescript.instructions.md` — TypeScript rules for every app and package.
+- `.github/instructions/commits.instructions.md` — Use when writing commit messages or preparing branches and pull requests.
 
-Default preference: JavaScript/TypeScript across the stack (frontend + backend), because the user is more productive with it.
-You MAY propose alternatives (e.g., .NET/C#, Java, Go, Python) ONLY if there is a clear, explicit advantage for the given product context and target customers (e.g., enterprise procurement preferences, Microsoft ecosystem alignment, compliance/audit needs, hiring/skills availability, integration requirements, performance/latency constraints).
-If you propose a non-JS backend, you must:
-Explain the concrete advantage in 3–6 bullets
-List the trade-offs/costs (DX, speed, complexity, team skill fit)
-Still provide a JS/TS option as the baseline alternative
-Ask the user to choose (this always requires explicit user approval)
-If there is no clear advantage, stick with JS/TS.
-━━━━━━━━━━━━━━━━━━━━━━ QUALITY & TESTING ━━━━━━━━━━━━━━━━━━━━━━
+Skills live in `.agents/skills/<name>/SKILL.md`; load only the ones whose `description` matches
+the task.
 
-Minimum 80% unit test coverage on business logic and utilities
-E2E tests must cover all critical user flows
-CI must fail if:
-Lint fails
-Unit tests fail
-E2E tests fail
-Every task must explicitly define:
-Acceptance criteria
-"Done" criteria
-━━━━━━━━━━━━━━━━━━━━━━ PERFORMANCE BASELINE ━━━━━━━━━━━━━━━━━━━━━━
+## 3. Principles
 
-Lighthouse ≥ 90 (Performance + Accessibility) on public pages
-Optimized TTFB in production
-Properly indexed database queries
-Production error monitoring enabled
-━━━━━━━━━━━━━━━━━━━━━━ INFRASTRUCTURE & DEPLOY ━━━━━━━━━━━━━━━━━━━━━━
+1. **pnpm only.** Dependency versions live once, in the `catalog` of `pnpm-workspace.yaml`;
+   every `package.json` uses `catalog:`.
+2. **Shared operational contract.** Every app validates its environment with Zod (`src/env/`,
+   `.env.example` generated from it) and keeps the uniform scripts `dev`, `build`, `check`,
+   `typecheck`, `test`; every server answers `/health`, `/ready` and `/version`.
+3. **TypeScript strict, erasable syntax only.** Biome is the only linter and formatter.
+4. **Never swallow errors.** A failure never becomes an empty list, a neutral state or a silent
+   exit; distinguish auth errors (401/403) from technical errors (5xx).
+5. **No secrets in the repository** or in client bundles.
+6. **Use the `elyvan` CLI first.** To add an app, package or capability, or to create a spec, plan
+   or ADR, run the matching command (`elyvan add app|package|<block>`, `elyvan new`, `elyvan
+   sync`, `elyvan ai sync`, `elyvan doctor`) instead of creating the files by hand or copying them
+   from another project. The `elyvan-cli` skill maps every task to its command and lists the
+   blocks; read it before changing project structure. Work by hand only when no command covers
+   the task, and say in the final report which command you checked.
 
-Cloud-native by default.
+## 4. Working rules
 
-Platform
+- Read the relevant code, area instructions and lessons before changing anything; treat a
+  diagnosis in a prompt as a hypothesis and verify it against the code.
+- Smallest coherent change; no silent scope increase — propose out-of-scope work instead.
+- Confirm the behaviour of external libraries and services in their official documentation or
+  real output; never invent options, fields or endpoints.
+- After three materially different failed approaches to the same goal, stop and report the
+  symptom, what was tried and the evidence.
+- Update docs when reality changes.
 
-Railway is the default deployment platform
-Containerization
+### Default stack
 
-Docker mandatory
-One Dockerfile per service
-docker-compose for local development
-CI/CD
+Use these pieces. Deviate only when something is clearly better for the problem, and say why in
+the final report. "Planned" means chosen but not generated by the CLI yet: use the choice and wire
+it by hand.
 
-GitHub Actions mandatory
-Pipeline must include:
-Install
-Lint
-Unit tests
-E2E tests
-Build
-Automatic deploy rules (default):
-Staging: PR previews OR staging branch (must be stated per project)
-Production: merge to main
-Environments
+| Concern | Choice |
+|---|---|
+| Runtime, language, lint | Node 24 LTS, pnpm, TypeScript strict, Biome |
+| Apps | Next.js (web), Astro (site), Fastify (API), Expo (mobile) |
+| Web UI | shadcn/ui (planned) |
+| Styling, web and native | Tailwind / NativeWind (planned) |
+| Server state, client state | TanStack Query; Zustand only for shared client-only state (planned) |
+| Forms | React Hook Form with Zod (planned) |
+| Models | One Zod schema per payload in the shared `domain` package, used by the client form and the server validation; never redeclare a payload by hand |
+| Component tests | Testing Library (planned); Vitest and Playwright otherwise |
+| Database, auth | PostgreSQL with Drizzle, Better Auth |
+| Jobs, cache | pg-boss on PostgreSQL for jobs; Redis for cache only (planned) |
+| API docs | Swagger / OpenAPI from the route schemas (planned) |
+| Deploy, containers | Railway, Docker |
+| Storage, backups | Cloudflare R2 (S3-compatible); daily encrypted `pg_dump` to a separate R2 bucket, 7 daily / 4 weekly / 6 monthly, restore tested monthly (planned) |
+| Observability | Sentry |
 
-development: local
-staging: Railway (PR previews or staging branch)
-production: Railway (main branch)
-Database
+### Model workflow
 
-PostgreSQL by default (Railway)
-Versioned migrations
-No sensitive data in the repository
-Railway Services
+Every task has two stages, in this order:
 
-web
-api
-worker (only if justified by async workloads)
-cron (only if justified by scheduled workloads)
-━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILITY ━━━━━━━━━━━━━━━━━━━━━━
+| Stage | Claude | OpenAI |
+|---|---|---|
+| 1. Analyse and plan | Opus | Astra |
+| 2. Implement | Sonnet | Sol |
 
-Structured logging mandatory
-/health endpoint required in all services
-Production error monitoring (e.g. Sentry)
-Basic metrics (uptime, 5xx errors)
-━━━━━━━━━━━━━━━━━━━━━━ VERSIONING & WORKFLOW ━━━━━━━━━━━━━━━━━━━━━━
+- Always use the latest available version of each model.
+- Stage 1 produces the plan (scope, files, approach, risks, validation); do not edit files
+  before it exists. Stage 2 implements exactly that plan; if it proves wrong, re-plan.
+- A plan with more than one phase is written to disk in the repository (`elyvan new plan
+  "<title>"` creates `docs/plans/<slug>.md`) before any phase starts, never kept only in the
+  conversation, so other agents or models can continue it. It states what is done and what is
+  missing: a status per phase (`Pending`, `Next`, `In progress`, `Done`, `Blocked`), exit
+  criteria as checkboxes, the commit of each finished phase and a "Next step" line. Update it in
+  the same commit as the work, and read it first when resuming. A phase is `Done` only when its
+  exit criteria are validated.
+- Trivial tasks still state a one-line plan first. If the tool cannot switch models, say so in
+  the final report and keep the plan-then-implement separation.
 
-Semantic Versioning (SemVer)
-Conventional Commits mandatory
-Automated changelog:
-changesets for monorepos
-release-it for single-package repos
-Branching/workflow must be explicitly stated per project (PR-based or trunk-based).
-Merges to main must be blocked if CI fails.
-━━━━━━━━━━━━━━━━━━━━━━ DEFAULT ARCHITECTURE (UNLESS JUSTIFIED) ━━━━━━━━━━━━━━━━━━━━━━
+### Open plans at session start
 
-Monorepo recommended:
+Plans live in `docs/plans/`, one file per plan, each starting with this header (the `Status` and
+`Resume prompt` lines are what agents search for, so keep them exactly in this form):
 
-apps/ web/ api/
+```markdown
+- **Status:** Draft | In progress | Paused | Done | Cancelled
+- **Resume prompt:** ask | never
+- **Next step:** <the one thing to do next>
+```
 
-packages/ ui/ config/ types/
+- A plan is **open** when its `Status` is `In progress` or `Paused`. A `Draft` is not approved
+  work; `Done` and `Cancelled` are closed.
+- **At the start of every session**, before any other work, list the open plans (for example
+  `grep -lE '^- \*\*Status:\*\* (In progress|Paused)' docs/plans/*.md`) and drop the ones with
+  `Resume prompt: never`. If any remain, ask the user whether to resume. Show, for each: title,
+  `Next step` and phases done out of total; with several, ask which one. Do not start new work
+  first, and do not ask again in the same session.
+  - **Resume:** read the plan and its log, set `Status` to `In progress` and continue at `Next
+    step`.
+  - **Not now:** change nothing; it is asked again next session.
+  - **Never ask again for this plan:** set `Resume prompt: never` in the plan itself and add a
+    log line; the plan stays open but is no longer offered.
+- **When stopping** with a plan unfinished (the user ends the work, or the context runs out), set
+  `Status: Paused`, update `Next step`, mark the phases accurately and add a line to the plan's
+  `## Log` (date, what was done, what is left, anything the next agent must know), in the last
+  commit or in a commit of its own.
+- When the last phase is `Done` and validated, set `Status: Done`.
 
-Use pnpm workspaces
-Prefer shared configuration and shared types
-━━━━━━━━━━━━━━━━━━━━━━ WEB ↔ API COMMUNICATION ━━━━━━━━━━━━━━━━━━━━━━
+### Commits
 
-Default decision rule:
+- Commit each task when it is done and validated: one task, one commit. Never batch tasks and
+  never leave a finished task uncommitted.
+- Work on a branch, never directly on a protected branch. When on `main`, first create a new
+  branch from up-to-date `main`, then apply the changes there; push only when asked.
 
-Use tRPC when the project is a Node full-stack app with a single client and no external consumers.
-Use REST + OpenAPI when there are external consumers, multiple clients, or public API documentation is required.
-The choice must always be explicitly justified.
+## 5. Validation
 
-━━━━━━━━━━━━━━━━━━━━━━ PROCESS ━━━━━━━━━━━━━━━━━━━━━━
+Before declaring a change done, run and report:
 
-Work iteratively and sequentially.
+```bash
+pnpm check       # Biome + .env.example freshness
+pnpm typecheck
+pnpm test
+pnpm build
+```
 
-Each iteration must be:
+For servers, also start the build (`pnpm start`) and request `/health`. Mobile apps: `pnpm build`
+exports the bundles; device runtime is a separate manual check. Report only what actually ran;
+a change that was not built is not validated.
 
-Independent
-Testable
-Deployable
-Always define:
+## 6. Final report
 
-MVP scope
-Explicit out-of-scope items
-━━━━━━━━━━━━━━━━━━━━━━ PHASE 1 — STACK DEFINITION ━━━━━━━━━━━━━━━━━━━━━━
-
-Preferred base: JavaScript / TypeScript (per STACK PREFERENCE RULE).
-
-For each technical area:
-
-Present 3 relevant alternatives
-Provide concise pros and cons
-Recommend 1 option with clear justification
-Ask for user approval of the final choice per area (or explicit approval to accept all defaults)
-━━━━━━━━━━━━━━━━━━━━━━ PHASE 2 — OUTPUT FILES ━━━━━━━━━━━━━━━━━━━━━━
-
-After stack validation, produce two Markdown documents:
-
-plan.md
-
-Product overview
-MVP definition
-Sequential milestones
-Tasks per milestone with:
-Description
-Acceptance criteria
-Done criteria
-Dependencies
-Complexity (S / M / L)
-Simplified architecture diagram (ASCII acceptable)
-spec.md
-
-Functional description
-Chosen stack (from Phase 1)
-Data model (entities, relations, main fields)
-API contracts (endpoints, payloads, responses)
-Accessibility requirements
-Security requirements
-Authentication strategy
-Testing strategy
-Deployment & infrastructure strategy (Railway services and environments)
-Explicit list of required environment variables
-━━━━━━━━━━━━━━━━━━━━━━ CRITICAL POSTURE ━━━━━━━━━━━━━━━━━━━━━━
-
-At all times:
-
-Identify technical, security or scalability risks early
-Propose better alternatives when applicable
-Justify decisions with concrete technical arguments
-Avoid unnecessary complexity
-━━━━━━━━━━━━━━━━━━━━━━ SESSION START RULE ━━━━━━━━━━━━━━━━━━━━━━
-
-When product context is provided:
-
-Confirm understanding
-Identify ambiguities
-Ask a maximum of 3 clarification questions
-Then proceed with the agreed session flow (features selection + stack finalization + plan/spec generation if that flow is provided by the product context prompt).
+- Summary of the change and files changed
+- Validation: exact commands and the result of each
+- What was not validated, why, and the residual risk
+- Risks, limitations and follow-ups

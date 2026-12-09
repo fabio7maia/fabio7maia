@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"name": "fabio7maia",
+	"shape": "monorepo",
+	"scope": "@fabio7maia",
+	"generator": {
+		"cli": "0.8.0"
+	},
+	"apps": [
+		{
+			"name": "site",
+			"template": "astro",
+			"path": "apps/site"
+		},
+		{
+			"name": "web",
+			"template": "nextjs",
+			"path": "apps/web"
+		}
+	],
+	"packages": [
+		{
+			"name": "config",
+			"block": "config",
+			"path": "packages/config"
+		},
+		{
+			"name": "domain",
+			"block": "domain",
+			"path": "packages/domain"
+		}
+	],
+	"blocks": [
+		{
+			"id": "env",
+			"target": "app",
+			"app": "site"
+		},
+		{
+			"id": "env",
+			"target": "app",
+			"app": "web"
+		}
+	],
+	"ai": {
+		"level": "standard",
+		"agents": ["claude-code", "codex", "copilot"],
+		"skills": ["astro-site", "elyvan-cli", "monorepo", "nextjs-app", "project-conventions"],
+		"prompts": ["adr", "framing", "plan", "pr", "readiness", "spec"]
+	}
+}
