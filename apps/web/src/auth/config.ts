@@ -14,7 +14,10 @@ export function getAgentResource(origin: string): string {
 	return new URL("/mcp", origin).href;
 }
 
-export function createAuth(database: D1Database, env: Env) {
+export function createAuth(
+	database: D1Database,
+	env: Pick<Env, "BETTER_AUTH_URL" | "BETTER_AUTH_SECRET" | "EDITOR_EMAIL">,
+) {
 	if (!env.BETTER_AUTH_SECRET || !env.EDITOR_EMAIL) {
 		throw new Error("Editorial authentication requires BETTER_AUTH_SECRET and EDITOR_EMAIL");
 	}

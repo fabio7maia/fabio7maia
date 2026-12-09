@@ -3,7 +3,7 @@
 - **Date:** 2026-12-09
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Fase 1 — contrato no `domain`, migração `0002`, módulo `apps/web/src/contact/` e rota pública `POST /api/public/contact`.
+- **Next step:** Fase 2 — formulário `/contacto` no site (`lib/contact.ts`, página, env, ligações e estilos).
 - **Spec:** — (requisitos decididos em conversa com Fábio, abaixo)
 
 ## Approach
@@ -50,8 +50,8 @@ Ordem das verificações: token em falta ou errado → 401 (token não configura
 
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
-| 1 — Contrato, dados e API | Next | — | `domain`, `0002`, `src/contact/*`, rota e env |
-| 2 — Formulário no site | Pending | — | `/contacto`, `lib/contact.ts`, ligações, estilos |
+| 1 — Contrato, dados e API | Done | ver git log | `domain`, `0002`, `src/contact/*`, rota e env |
+| 2 — Formulário no site | Next | — | `/contacto`, `lib/contact.ts`, ligações, estilos |
 | 3 — Caixa de entrada e aceitação | Pending | — | `/editorial/contactos`, ações, notificação real |
 
 Statuses: `Pending`, `Next`, `In progress`, `Done`, `Blocked`. `Done` only when every exit
@@ -63,9 +63,9 @@ criterion is validated.
 
 - Work: schemas no `domain`; `0002_contact.sql`; em `apps/web/src/contact/` o `schema.ts`, `repository.ts`, `turnstile.ts`, `telegram.ts`, `format.ts`, `ip-hash.ts` e `submit.ts` (dependências injetadas); rota `api/public/contact`; `env/contact.ts` e regras no `superRefine`.
 - Exit criteria:
-  - [ ] A migração `0002` aplica-se num D1 local vazio e sobre a `0001`.
-  - [ ] O POST devolve 201, 400, 401, 413, 415 e 429 conforme o contrato; uma falha do Telegram mantém 201 e regista `failed`.
-  - [ ] `.env.example` regenerado; segredos obrigatórios fora de localhost; testes do `domain` e do web passam.
+  - [x] A migração `0002` aplica-se num D1 local vazio e sobre a `0001`.
+  - [x] O POST devolve 201, 400, 401, 413, 415 e 429 conforme o contrato; uma falha do Telegram mantém 201 e regista `failed`.
+  - [x] `.env.example` regenerado; segredos obrigatórios fora de localhost; testes do `domain` e do web passam.
 - Validation: `pnpm --filter @fabio7maia/web db:migrate:local`, `pnpm check`, `typecheck`, `test`, `build`; `curl` à rota sem token (401) e com corpo inválido (400).
 
 ### Phase 2 — Formulário no site
@@ -101,3 +101,4 @@ Email, respostas a partir do backoffice, secção pública de sugestões com vot
 ## Log
 
 - 2026-12-09 — Plano redigido a partir da análise do Opus (sub-agente) e das decisões de Fábio: só caixa de entrada no backoffice mais aviso por Telegram, e um único formulário com select contacto/sugestão. Branch `feat/contact-form`, criada a partir de `feat/site-redesign` (PR #3 aberto para `develop`). Falta implementar as três fases.
+- 2026-12-09 — Fase 1 implementada por sub-agente Sonnet e revista. `check`, `typecheck`, `test` (domain 5, site 10, web 32) e `build` passam. Migração `0002` aplicada num D1 local vazio e sobre `0001`. Verificado o 201 contra D1 local no runtime do Worker (`pnpm start`) com linha gravada e `notification_state: disabled`; 401 sem token e 400 com corpo vazio. 429 e a falha do Telegram só cobertos por testes com repositório injetado. Por validar: Turnstile e Telegram reais, e a validação do `hostname` devolvido pelo siteverify (fora do âmbito da fase 1). Sem `CONTACT_IP_HASH_SECRET` (só local) o `ip_hash` fica nulo e só vale o limite global.
