@@ -5,7 +5,12 @@
 	"env": {
 		"production": {
 			"name": "fabio7maia-site",
-			"services": [{ "binding": "BLOG_WEB", "service": "fabio7maia-web" }]
+			"services": [{ "binding": "BLOG_WEB", "service": "fabio7maia-web" }],
+			"vars": {
+				"BLOG_WEB_URL": "https://fabio7maia-web.elyvan-platform.workers.dev",
+				"TURNSTILE_SITE_KEY": "0x4AAAAAAGoCdsBUhOJDJOjw",
+				"CF_WEB_ANALYTICS_TOKEN": "b72404d9a34948c58c35a1d438cec30e"
+			}
 		}
 	}
 }
