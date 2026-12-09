@@ -855,7 +855,7 @@ h3 {
 		width: min(100% - 4rem, 72rem);
 	}
 	.hero {
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
 		align-items: start;
 		gap: 4rem;
 	}
