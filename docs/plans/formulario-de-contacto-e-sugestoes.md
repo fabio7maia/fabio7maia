@@ -3,7 +3,7 @@
 - **Date:** 2026-12-09
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Fase 3 — caixa de entrada `/editorial/contactos` no backoffice, ações e notificação real (Telegram).
+- **Next step:** Fase 3 — validar no browser (`/editorial/contactos` com sessão) e em produção; envio real a chegar ao Telegram.
 - **Spec:** — (requisitos decididos em conversa com Fábio, abaixo)
 
 ## Approach
@@ -52,7 +52,7 @@ Ordem das verificações: token em falta ou errado → 401 (token não configura
 |---|---|---|---|
 | 1 — Contrato, dados e API | Done | `60bcbaa` | `domain`, `0002`, `src/contact/*`, rota e env |
 | 2 — Formulário no site | Done | ver git log | `/contacto`, `lib/contact.ts`, ligações, estilos |
-| 3 — Caixa de entrada e aceitação | Next | — | `/editorial/contactos`, ações, notificação real |
+| 3 — Caixa de entrada e aceitação | In progress | ver git log | Código, ações e testes feitos; falta validar no browser e em produção |
 
 Statuses: `Pending`, `Next`, `In progress`, `Done`, `Blocked`. `Done` only when every exit
 criterion is validated.
@@ -81,8 +81,8 @@ criterion is validated.
 
 - Work: `/editorial/contactos` (lista com filtros `?estado=` e `?tipo=` validados com Zod, valor inválido devolve 404), `[id]/page.tsx` (texto simples, nunca HTML, com `mailto:`), `actions.ts` (cada ação chama `requireEditor()` e valida com `contactInboxActionSchema`), ligação «Mensagens (n novas)» no layout do editorial. Abrir uma mensagem não muda o estado; «Marcar como lida» é explícito. Uma notificação `pending` há mais de 5 minutos aparece como falha e a ação «Reenviar» resolve.
 - Exit criteria:
-  - [ ] Só o editor acede; filtros por estado e tipo; transições nova, lida e arquivada e eliminação.
-  - [ ] O estado da notificação é visível e «Reenviar notificação» funciona.
+  - [ ] Só o editor acede; filtros por estado e tipo; transições nova, lida e arquivada e eliminação. (Lógica coberta por testes; falta ver no browser com sessão.)
+  - [ ] O estado da notificação é visível e «Reenviar notificação» funciona. (Coberto por testes com fetch injetado; falta o Telegram real.)
   - [ ] Segredos colocados com `wrangler secret put`; um envio real em produção chega ao Telegram; `pnpm check`, `typecheck`, `test` e `build` passam.
 - Validation: testes das ações; `/editorial/contactos` sem sessão devolve 307; envio real com um bot de teste.
 
@@ -103,3 +103,4 @@ Email, respostas a partir do backoffice, secção pública de sugestões com vot
 - 2026-12-09 — Plano redigido a partir da análise do Opus (sub-agente) e das decisões de Fábio: só caixa de entrada no backoffice mais aviso por Telegram, e um único formulário com select contacto/sugestão. Branch `feat/contact-form`, criada a partir de `feat/site-redesign` (PR #3 aberto para `develop`). Falta implementar as três fases.
 - 2026-12-09 — Fase 1 implementada por sub-agente Sonnet e revista. `check`, `typecheck`, `test` (domain 5, site 10, web 32) e `build` passam. Migração `0002` aplicada num D1 local vazio e sobre `0001`. Verificado o 201 contra D1 local no runtime do Worker (`pnpm start`) com linha gravada e `notification_state: disabled`; 401 sem token e 400 com corpo vazio. 429 e a falha do Telegram só cobertos por testes com repositório injetado. Por validar: Turnstile e Telegram reais, e a validação do `hostname` devolvido pelo siteverify (fora do âmbito da fase 1). Sem `CONTACT_IP_HASH_SECRET` (só local) o `ip_hash` fica nulo e só vale o limite global.
 - 2026-12-09 — Fase 2 implementada por sub-agente Sonnet e revista. `check`, `typecheck`, `test` (domain 5, site 17, web 32) e `build` passam. Validado ponta a ponta contra o web e o D1 locais: 303 com linha gravada, 400 com erros por campo e valores mantidos, honeypot sem linha, `checkOrigin` a devolver 403 com `Origin` ou `Sec-Fetch-Site` de outra origem, 503 sem `CONTACT_INGEST_TOKEN`. Por validar: Turnstile e Telegram reais, 429 e 502 ao vivo, `Astro.clientAddress` e service binding na Cloudflare, teclado e tema claro. O preview do site lê `dist/server/.dev.vars`, copiado de `.env` no build: depois de mudar `.env` é preciso voltar a compilar.
+- 2026-12-09 — Fase 3 implementada (branch `feat/contact-inbox`): `src/contact/inbox.ts` (repositório, `applyInboxAction`, estado efetivo da notificação), `/editorial/contactos` e `[id]`, ações com `requireEditor()`, ligação «Mensagens (n novas)» no layout (que passou a exigir sessão). `check`, `typecheck`, `test` (39) e `build` passam. NÃO validado: as páginas não foram abertas, porque `pnpm start` local devolve 500 em todas as rotas, incluindo `/health`; hipótese não confirmada: o `TELEGRAM_CHAT_ID` agora em `wrangler.jsonc` `vars` (`4e88dc8`) existe também em local e, sem `TELEGRAM_BOT_TOKEN` no `.dev.vars`, a validação do env falha. Por validar também o 307 sem sessão e o envio real ao Telegram.

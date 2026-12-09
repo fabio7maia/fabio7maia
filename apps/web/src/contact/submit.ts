@@ -147,7 +147,7 @@ export async function handleContactSubmission(
 	return json({ id }, 201);
 }
 
-type NotifyInput = {
+export type NotifyInput = {
 	id: string;
 	botToken: string;
 	chatId: string;
@@ -156,7 +156,7 @@ type NotifyInput = {
 };
 
 /** Never rejects: the outcome is stored on the row and the failure is logged without the URL. */
-async function notifyTelegram(input: NotifyInput): Promise<void> {
+export async function notifyTelegram(input: NotifyInput): Promise<void> {
 	const { id, deps } = input;
 	const clock = deps.now ?? (() => new Date());
 	let outcome: { state: "sent" | "failed"; error: string | null };
