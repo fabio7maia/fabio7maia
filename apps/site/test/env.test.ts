@@ -24,3 +24,13 @@ test("contact variables are optional and empty counts as unset", () => {
 	assert.equal(env.TURNSTILE_SITE_KEY, undefined);
 	assert.equal(loadEnv({ CONTACT_INGEST_TOKEN: "t" }).CONTACT_INGEST_TOKEN, "t");
 });
+
+test("the Web Analytics token is optional and must be alphanumeric", () => {
+	assert.equal(loadEnv({ CF_WEB_ANALYTICS_TOKEN: "" }).CF_WEB_ANALYTICS_TOKEN, undefined);
+	const token = "0123456789abcdef0123456789abcdef";
+	assert.equal(loadEnv({ CF_WEB_ANALYTICS_TOKEN: token }).CF_WEB_ANALYTICS_TOKEN, token);
+	assert.throws(
+		() => loadEnv({ CF_WEB_ANALYTICS_TOKEN: `${token}'}"><script>` }),
+		/Invalid environment/,
+	);
+});

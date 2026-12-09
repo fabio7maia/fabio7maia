@@ -8,6 +8,7 @@ declare module "cloudflare:workers" {
 		BLOG_WEB_URL?: string;
 		CONTACT_INGEST_TOKEN?: string;
 		TURNSTILE_SITE_KEY?: string;
+		CF_WEB_ANALYTICS_TOKEN?: string;
 	};
 }
 
@@ -17,5 +18,6 @@ declare namespace App {
 		blogWeb?: BlogWebService;
 		contactIngestToken?: string;
 		turnstileSiteKey?: string;
+		webAnalyticsToken?: string;
 	}
 }

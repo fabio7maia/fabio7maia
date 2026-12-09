@@ -100,5 +100,13 @@ const icons = { LinkedIn: "linkedin", GitHub: "github" } as const;
 		<script>
 			import "../scripts/ui.ts";
 		</script>
+		{Astro.locals.webAnalyticsToken && (
+			<script
+				is:inline
+				defer
+				src="https://static.cloudflareinsights.com/beacon.min.js"
+				data-cf-beacon={JSON.stringify({ token: Astro.locals.webAnalyticsToken })}
+			></script>
+		)}
 	</body>
 </html>

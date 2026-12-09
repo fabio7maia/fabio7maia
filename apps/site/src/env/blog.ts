@@ -19,4 +19,12 @@ export const blogEnv = {
 		description:
 			"Public Cloudflare Turnstile site key; the contact form shows the widget only when set",
 	}),
+	CF_WEB_ANALYTICS_TOKEN: envVar({
+		kind: "string",
+		description:
+			"Public Cloudflare Web Analytics token; the page loads the cookieless beacon only when set",
+	}).refine(
+		(value) => value === undefined || /^[A-Za-z0-9]{16,64}$/.test(value),
+		"Expected the alphanumeric token from Web Analytics > Manage site",
+	),
 };
