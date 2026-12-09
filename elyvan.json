@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"name": "fabio7maia",
+	"shape": "monorepo",
+	"scope": "@fabio7maia",
+	"generator": {
+		"cli": "0.8.0"
+	},
+	"apps": [],
+	"packages": [
+		{
+			"name": "config",
+			"block": "config",
+			"path": "packages/config"
+		}
+	],
+	"blocks": [],
+	"ai": {
+		"level": "standard",
+		"agents": ["claude-code", "codex", "copilot"],
+		"skills": ["elyvan-cli", "monorepo", "project-conventions"],
+		"prompts": ["adr", "framing", "plan", "pr", "readiness", "spec"]
+	}
+}
