@@ -8,6 +8,9 @@ catalog:
   "@better-auth/oauth-provider": 1.7.30
   "@biomejs/biome": 2.5.15
   "@cloudflare/workers-types": 5.20261207.1
+  "@fontsource-variable/geist": 5.3.1
+  "@fontsource-variable/geist-mono": 5.3.1
+  "@fontsource/instrument-serif": 5.3.1
   "@modelcontextprotocol/sdk": 1.32.2
   "@opennextjs/cloudflare": 1.20.20
   "@types/markdown-it": 14.2.0

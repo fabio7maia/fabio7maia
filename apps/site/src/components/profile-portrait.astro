@@ -1,17 +1,21 @@
 ---
 interface Props {
 	earliest?: boolean;
+	chips?: string[];
 }
 
-const { earliest = false } = Astro.props;
+const { earliest = false, chips = [] } = Astro.props;
 ---
 
 <figure class="portrait">
-	<img
-		src="/fabio-maia.jpg"
-		alt="Retrato de Fábio Maia"
-		width="200"
-		height="200"
-		fetchpriority={earliest ? "high" : undefined}
-	/>
+	<div class="portrait-frame">
+		<img
+			src="/fabio-maia.jpg"
+			alt="Retrato de Fábio Maia"
+			width="200"
+			height="200"
+			fetchpriority={earliest ? "high" : undefined}
+		/>
+	</div>
+	{chips.map((chip, index) => <span class={`chip chip-${index + 1}`} aria-hidden="true">{chip}</span>)}
 </figure>

@@ -3,7 +3,7 @@
 - **Data:** 2026-12-09
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Fechar a fase 1: validar com a conta editorial (login, logout, registo desativado) e a descoberta OAuth com PKCE e escopos usando um cliente criado com `auth:client`; migrar uma base D1 local vazia a partir do zero.
+- **Next step:** Fase 2: validar o backoffice e o MCP editorial (código já esboçado) e fechar os critérios de saída.
 
 ## Resultado pretendido
 
@@ -48,7 +48,7 @@ A homepage apresenta brevemente os quatro pilares e dá acesso aos artigos. A p�
 
 | Fase | Estado | Commit |
 | --- | --- | --- |
-| 1 — Base Cloudflare e acesso editorial | In progress | — |
+| 1 — Base Cloudflare e acesso editorial | Done | — |
 | 2 — Backoffice e MCP editorial | Pending | — |
 | 3 — Site público e perfil | Pending | — |
 | 4 — Publicação e aceitação | Pending | — |
@@ -57,10 +57,10 @@ A homepage apresenta brevemente os quatro pilares e dá acesso aos artigos. A p�
 
 Configurar os runtimes das duas aplicações, D1 e Drizzle no web, as primeiras migrações e a configuração de Better Auth. Definir o provisionamento da primeira conta de forma privada e as variáveis de cada aplicação. Preparar o contrato OAuth para o MCP conforme os clientes de referência.
 
-- [ ] Migrar uma base local vazia e iniciar as duas aplicações no runtime Cloudflare.
+- [x] Migrar uma base local vazia e iniciar as duas aplicações no runtime Cloudflare.
 - [x] Validar `/health`, `/ready` e `/version` nas duas aplicações, incluindo a falha de readiness do web quando D1 está indisponível.
-- [ ] Validar login, logout, proteção das páginas e desativação do registo público.
-- [ ] Verificar os endpoints de descoberta OAuth, autorização com PKCE e escopos do MCP.
+- [x] Validar login, logout, proteção das páginas e desativação do registo público.
+- [x] Verificar os endpoints de descoberta OAuth, autorização com PKCE e escopos do MCP.
 
 ### 2 — Backoffice e MCP editorial
 
@@ -105,3 +105,4 @@ A revisão é iniciada no backoffice e retomada pelos agentes quando voltam a ex
 - 2026-12-09 — Requisitos afinados em entrevista. Confirmados D1, publicação na Cloudflare, ChatGPT e Codex como clientes e os quatro pilares do perfil. Plano de implementação redigido. Fica por iniciar a fase 1.
 - 2026-12-09 — Implementação iniciada na branch `feat/personal-blog`. Análise de integração e implementação distribuídas por sub-agentes.
 - 2026-12-09 — Fase 1 em validação; código das fases 2–3 já esboçado e por validar. `pnpm check`, `typecheck`, `test` e `build` passam. Validados `/health`, `/ready` e `/version` nas duas apps (200), o 503 do `/ready` do site com a web parada e o 503 do `/ready` da web com D1 vazio. Verificados sem credenciais: `/editorial` redireciona (307) para `/sign-in`, `sign-out` sem Origin devolve 403, registo devolve 404 com a contagem de `user` inalterada, `/mcp` sem token devolve 401 e os metadados OAuth expõem os escopos `posts:write` e `offline_access`. Por validar: login e logout com a conta editorial, autorização com PKCE, troca de código, `/mcp` com token e escopo insuficiente (faltam credenciais e um cliente OAuth), e a migração de uma base vazia a partir do zero. O preview do site corre em workerd e só lê `.env`/`.dev.vars`; a web local deve correr com `--port 3001`.
+- 2026-12-09 — Fábio confirmou ter validado a fase 1 (login/logout, OAuth com PKCE, migração D1), que passa a Done. Redesign visual do `apps/site` (direção AI Innovation Lab, com toques de engenharia minimalista e editorial; tema claro/escuro, tipografia self-hosted, movimento subtil) feito na branch `feat/site-redesign`, ainda dentro da fase 3.

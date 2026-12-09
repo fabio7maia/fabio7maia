@@ -16,6 +16,9 @@
 	"dependencies": {
 		"@astrojs/cloudflare": "catalog:",
 		"@fabio7maia/domain": "workspace:*",
+		"@fontsource-variable/geist": "catalog:",
+		"@fontsource-variable/geist-mono": "catalog:",
+		"@fontsource/instrument-serif": "catalog:",
 		"astro": "catalog:",
 		"zod": "catalog:"
 	},
