@@ -42,7 +42,12 @@ export function createAuth(database: D1Database, env: Env) {
 		},
 		rateLimit: { enabled: true, storage: "database" },
 		plugins: [
-			jwt({ jwt: { issuer: origin } }),
+			jwt({
+				disableSettingJwtHeader: true,
+				jwt: {
+					issuer: origin,
+				},
+			}),
 			oauthProvider({
 				loginPage: "/sign-in",
 				consentPage: "/oauth-consent",
@@ -52,11 +57,17 @@ export function createAuth(database: D1Database, env: Env) {
 				resources: [
 					{ identifier: resource, name: "Blog de Fábio Maia", allowedScopes: [...agentScopes] },
 				],
-				allowDynamicClientRegistration: false,
+				allowDynamicClientRegistration: true,
+				allowUnauthenticatedClientRegistration: true,
+				clientRegistrationDefaultResources: [resource],
 				validateRedirectUri: (uri, registeredUris) => registeredUris.includes(uri),
 				clientPrivileges: () => false,
 				resourcePrivileges: () => false,
 				silenceWarnings: { oauthAuthServerConfig: true },
+
+				clientRegistrationDefaultScopes: [...agentScopes],
+				clientRegistrationRequirePKCE: true,
+				clientRegistrationDefaultApplicationType: "infer",
 			}),
 		],
 	});
