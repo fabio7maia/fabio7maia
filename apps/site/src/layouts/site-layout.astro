@@ -30,8 +30,7 @@ const icons = { LinkedIn: "linkedin", GitHub: "github" } as const;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
 		<meta name="color-scheme" content="light dark" />
-		<meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#07090f" />
 		<meta property="og:locale" content="pt_PT" />
 		<meta property="og:type" content={type} />
 		<meta property="og:site_name" content="Fábio Maia" />
@@ -49,7 +48,7 @@ const icons = { LinkedIn: "linkedin", GitHub: "github" } as const;
 					theme = localStorage.getItem("theme");
 				} catch {}
 				if (theme !== "light" && theme !== "dark") {
-					theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+					theme = "dark";
 				}
 				root.dataset.theme = theme;
 			})();

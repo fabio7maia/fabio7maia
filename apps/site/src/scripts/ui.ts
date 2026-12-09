@@ -64,3 +64,20 @@ if (progress && article) {
 	window.addEventListener("resize", schedule);
 	update();
 }
+
+// Gentle 3D tilt on the hero console (fine pointers only).
+if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+	for (const wrap of document.querySelectorAll<HTMLElement>("[data-tilt]")) {
+		wrap.addEventListener("pointermove", (event) => {
+			const rect = wrap.getBoundingClientRect();
+			const x = (event.clientX - rect.left) / rect.width - 0.5;
+			const y = (event.clientY - rect.top) / rect.height - 0.5;
+			wrap.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+			wrap.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+		});
+		wrap.addEventListener("pointerleave", () => {
+			wrap.style.setProperty("--rx", "0deg");
+			wrap.style.setProperty("--ry", "0deg");
+		});
+	}
+}

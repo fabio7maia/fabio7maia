@@ -1,6 +1,6 @@
 ---
 import Icon from "../components/icon.astro";
-import ProfilePortrait from "../components/profile-portrait.astro";
+import LabConsole from "../components/lab-console.astro";
 import SiteLayout from "../layouts/site-layout.astro";
 import { formatPublicationDate, listPosts } from "../lib/posts.ts";
 import { pillars } from "../lib/profile.ts";
@@ -17,15 +17,25 @@ Astro.response.headers.set("Cache-Control", "no-store");
 	<section class="hero shell" aria-labelledby="inicio">
 		<div class="hero-copy">
 			<p class="badge"><span class="pulse" aria-hidden="true"></span>Fábio Maia · Arquiteto de software</p>
-			<h1 id="inicio">Engenharia, produto <em>e IA</em> <span class="gradient">aplicada ao mundo real.</span></h1>
+			<h1 id="inicio">Engenharia, produto <em>e IA</em> <span class="gradient">que saem do papel.</span></h1>
 			<p class="intro">Um laboratório pessoal onde experimento, construo e partilho o que aprendo sobre como desenvolvemos software e transformamos ideias em produtos.</p>
 			<div class="actions">
 				<a class="button" href="#artigos">Ler artigos <Icon name="arrow" size={18} /></a>
 				<a class="button button-ghost" href="/sobre">Conhecer o percurso</a>
 			</div>
 		</div>
-		<ProfilePortrait earliest chips={["Engineering", "AI", "Product"]} />
+		<LabConsole />
 	</section>
+
+	<div class="marquee" aria-hidden="true">
+		<div class="marquee-track">
+			{[0, 1].map(() => (
+				<ul>
+					{["Engineering", "Artificial Intelligence", "Product & Innovation", "Knowledge Sharing", "Agentes", "Arquitetura", "React", "Mentoria"].map((word) => <li>{word}</li>)}
+				</ul>
+			))}
+		</div>
+	</div>
 
 	<section class="section shell" aria-labelledby="temas">
 		<div class="section-heading" data-reveal>
