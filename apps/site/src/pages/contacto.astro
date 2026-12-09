@@ -103,11 +103,18 @@ const hasForm = Astro.locals.contactIngestToken !== undefined;
 	description="Escreve ao Fábio Maia ou sugere um tema para um artigo."
 >
 	<section class="hero shell hero-single" aria-labelledby="contacto-titulo">
+		<div class="contact-layout">
 		<div class="hero-copy contact">
 			<p class="badge"><span class="pulse" aria-hidden="true"></span>Contacto</p>
 			<h1 id="contacto-titulo">Vamos <em>falar</em> <span class="gradient">de ideias.</span></h1>
 			<p class="intro">Escreve-me uma mensagem ou sugere um tema para um próximo artigo. Respondo assim que puder.</p>
-
+			<ol class="contact-steps mono">
+				<li><span>01</span>Escolhe o tipo: contacto ou sugestão de artigo.</li>
+				<li><span>02</span>A mensagem chega-me diretamente e eu leio-a.</li>
+				<li><span>03</span>Respondo, e as boas sugestões podem virar artigos.</li>
+			</ol>
+		</div>
+		<div class="contact-panel">
 			<div class="form-status" role="status" aria-live="polite" aria-atomic="true">
 				{sent && <p class="notice notice-success">Mensagem enviada. Obrigado, respondo assim que puder.</p>}
 				{notice && <p class={`notice notice-${notice.kind}`}>{notice.text}</p>}
@@ -158,6 +165,7 @@ const hasForm = Astro.locals.contactIngestToken !== undefined;
 					</div>
 				</form>
 			)}
+		</div>
 		</div>
 	</section>
 </SiteLayout>

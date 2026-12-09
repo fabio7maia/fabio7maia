@@ -1170,6 +1170,52 @@ body::after {
 .contact {
 	max-width: 40rem;
 }
+.contact-layout {
+	display: grid;
+	gap: 2.5rem;
+}
+.contact-panel {
+	min-width: 0;
+	max-width: 40rem;
+}
+.contact-panel .form-status:not(:empty) {
+	margin-bottom: 1.2rem;
+}
+.contact-panel .notice {
+	margin-top: 0;
+}
+.contact-steps {
+	display: grid;
+	gap: 1rem;
+	margin: 2.25rem 0 0;
+	padding: 0;
+	list-style: none;
+	color: var(--muted);
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+.contact-steps li {
+	display: flex;
+	gap: 1rem;
+	align-items: baseline;
+}
+.contact-steps span {
+	color: var(--accent);
+	font-weight: 600;
+}
+@media (min-width: 64rem) {
+	.contact-layout {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+		align-items: start;
+		gap: 5rem;
+	}
+	.contact-panel {
+		margin-top: 0.5rem;
+	}
+	.contact h1 {
+		font-size: clamp(3rem, 5.4vw, 5rem);
+	}
+}
 .form-status:empty {
 	display: none;
 }
