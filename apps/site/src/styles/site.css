@@ -856,11 +856,17 @@ h3 {
 	}
 	.hero {
 		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: center;
+		align-items: start;
 		gap: 4rem;
 	}
 	.hero-single {
 		grid-template-columns: minmax(0, 1fr);
+	}
+	.hero-single {
+		align-items: center;
+	}
+	.console-wrap {
+		margin-top: 3.5rem;
 	}
 	.portrait {
 		justify-self: end;
