@@ -9,5 +9,14 @@ adds what the project's blocks need.
 
 ```bash
 pnpm install
+cp apps/site/.env.example apps/site/.env
 pnpm dev
 ```
+
+## Scripts
+
+### site (`apps/site`)
+
+| Script | What it does |
+|---|---|
+| `pnpm -C apps/site env:example` | Regenerate `.env.example` from the environment schema |

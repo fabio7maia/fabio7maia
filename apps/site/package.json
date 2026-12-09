@@ -1,0 +1,26 @@
+{
+	"name": "@fabio7maia/site",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"start": "node --env-file-if-exists=.env dist/server/entry.mjs",
+		"check": "biome check . && pnpm env:example --check",
+		"typecheck": "astro check",
+		"env:example": "node scripts/env-example.ts",
+		"test": "node --test"
+	},
+	"dependencies": {
+		"@astrojs/node": "catalog:",
+		"astro": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:",
+		"@fabio7maia/config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:"
+	}
+}

@@ -6,7 +6,13 @@
 	"generator": {
 		"cli": "0.8.0"
 	},
-	"apps": [],
+	"apps": [
+		{
+			"name": "site",
+			"template": "astro",
+			"path": "apps/site"
+		}
+	],
 	"packages": [
 		{
 			"name": "config",
@@ -14,11 +20,17 @@
 			"path": "packages/config"
 		}
 	],
-	"blocks": [],
+	"blocks": [
+		{
+			"id": "env",
+			"target": "app",
+			"app": "site"
+		}
+	],
 	"ai": {
 		"level": "standard",
 		"agents": ["claude-code", "codex", "copilot"],
-		"skills": ["elyvan-cli", "monorepo", "project-conventions"],
+		"skills": ["astro-site", "elyvan-cli", "monorepo", "project-conventions"],
 		"prompts": ["adr", "framing", "plan", "pr", "readiness", "spec"]
 	}
 }
