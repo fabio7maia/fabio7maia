@@ -204,14 +204,10 @@ em {
 	text-decoration: none;
 }
 .site-mark {
-	display: inline-grid;
-	place-items: center;
-	width: 2rem;
-	height: 2rem;
-	border-radius: 0.6rem;
-	background: linear-gradient(135deg, var(--accent), var(--accent-2));
-	color: var(--accent-ink);
-	font: 700 0.78rem / 1 var(--mono);
+	display: inline-block;
+	color: var(--ink);
+	font: 800 1.6rem / 1 var(--mono);
+	letter-spacing: -0.08em;
 }
 .site-header nav {
 	display: flex;
