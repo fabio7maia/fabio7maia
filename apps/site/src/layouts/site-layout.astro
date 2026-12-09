@@ -22,6 +22,7 @@ interface Props {
 const { title, description, type = "website", publishedAt, noindex, progress } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "");
 const about = path === "/sobre";
+const contact = path === "/contacto";
 const articles = path.startsWith("/artigos");
 const icons = { LinkedIn: "linkedin", GitHub: "github" } as const;
 ---
@@ -72,6 +73,7 @@ const icons = { LinkedIn: "linkedin", GitHub: "github" } as const;
 				<nav aria-label="Navegação principal">
 					<a href="/#artigos" aria-current={articles ? "page" : undefined}>Artigos</a>
 					<a href="/sobre" aria-current={about ? "page" : undefined}>Sobre</a>
+					<a href="/contacto" aria-current={contact ? "page" : undefined}>Contacto</a>
 				</nav>
 				<button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar entre tema claro e escuro">
 					<span class="when-dark"><Icon name="sun" size={18} /></span>
@@ -86,7 +88,8 @@ const icons = { LinkedIn: "linkedin", GitHub: "github" } as const;
 					<p class="site-name"><span class="site-mark" aria-hidden="true">fm</span><span class="sr-only">Fábio Maia</span></p>
 					<p class="footer-note">Engenharia, produto e IA aplicada. Escrito em Portugal.</p>
 				</div>
-				<nav aria-label="Perfis externos">
+				<nav aria-label="Contacto e perfis externos">
+					<a href="/contacto">Contacto</a>
 					{profileLinks.map(({ name, href }) => (
 						<a href={href}><Icon name={icons[name as keyof typeof icons]} size={18} />{name}<Icon name="arrow-up-right" size={14} /></a>
 					))}

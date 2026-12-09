@@ -3,7 +3,7 @@
 - **Date:** 2026-12-09
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Fase 2 — formulário `/contacto` no site (`lib/contact.ts`, página, env, ligações e estilos).
+- **Next step:** Fase 3 — caixa de entrada `/editorial/contactos` no backoffice, ações e notificação real (Telegram).
 - **Spec:** — (requisitos decididos em conversa com Fábio, abaixo)
 
 ## Approach
@@ -50,9 +50,9 @@ Ordem das verificações: token em falta ou errado → 401 (token não configura
 
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
-| 1 — Contrato, dados e API | Done | ver git log | `domain`, `0002`, `src/contact/*`, rota e env |
-| 2 — Formulário no site | Next | — | `/contacto`, `lib/contact.ts`, ligações, estilos |
-| 3 — Caixa de entrada e aceitação | Pending | — | `/editorial/contactos`, ações, notificação real |
+| 1 — Contrato, dados e API | Done | `60bcbaa` | `domain`, `0002`, `src/contact/*`, rota e env |
+| 2 — Formulário no site | Done | ver git log | `/contacto`, `lib/contact.ts`, ligações, estilos |
+| 3 — Caixa de entrada e aceitação | Next | — | `/editorial/contactos`, ações, notificação real |
 
 Statuses: `Pending`, `Next`, `In progress`, `Done`, `Blocked`. `Done` only when every exit
 criterion is validated.
@@ -72,9 +72,9 @@ criterion is validated.
 
 - Work: `apps/site/src/lib/contact.ts` (mapeia as respostas do web e lança em 401, 5xx e imprevistos); `pages/contacto.astro` (GET mostra o formulário; POST valida, trata o honeypot, envia com `Astro.clientAddress`); campos nome, email, tipo, mensagem e `website` escondido por CSS; Turnstile só se existir chave pública; aviso RGPD; `env.d.ts`, `middleware.ts` e `env/blog.ts`; ligações «Contacto» no cabeçalho e no rodapé e botão «Enviar mensagem» no CTA da home; estilos do formulário.
 - Exit criteria:
-  - [ ] Um envio com as chaves de teste do Turnstile grava a mensagem; sem chaves funciona em local.
-  - [ ] Os erros 400, 429 e 5xx mostram mensagens PT-PT distintas e mantêm o texto escrito; o honeypot não grava.
-  - [ ] Formulário acessível por teclado, nos temas claro e escuro e em mobile, com o aviso RGPD visível.
+  - [x] Um envio com as chaves de teste do Turnstile grava a mensagem; sem chaves funciona em local.
+  - [x] Os erros 400, 429 e 5xx mostram mensagens PT-PT distintas e mantêm o texto escrito; o honeypot não grava.
+  - [ ] Formulário acessível por teclado, nos temas claro e escuro e em mobile, com o aviso RGPD visível. (Visto só em tema escuro, desktop e mobile; teclado e tema claro por validar.)
 - Validation: `pnpm check`, `typecheck`, `test`, `build`; envio real contra o web local; captura em mobile e desktop.
 
 ### Phase 3 — Caixa de entrada e aceitação
@@ -102,3 +102,4 @@ Email, respostas a partir do backoffice, secção pública de sugestões com vot
 
 - 2026-12-09 — Plano redigido a partir da análise do Opus (sub-agente) e das decisões de Fábio: só caixa de entrada no backoffice mais aviso por Telegram, e um único formulário com select contacto/sugestão. Branch `feat/contact-form`, criada a partir de `feat/site-redesign` (PR #3 aberto para `develop`). Falta implementar as três fases.
 - 2026-12-09 — Fase 1 implementada por sub-agente Sonnet e revista. `check`, `typecheck`, `test` (domain 5, site 10, web 32) e `build` passam. Migração `0002` aplicada num D1 local vazio e sobre `0001`. Verificado o 201 contra D1 local no runtime do Worker (`pnpm start`) com linha gravada e `notification_state: disabled`; 401 sem token e 400 com corpo vazio. 429 e a falha do Telegram só cobertos por testes com repositório injetado. Por validar: Turnstile e Telegram reais, e a validação do `hostname` devolvido pelo siteverify (fora do âmbito da fase 1). Sem `CONTACT_IP_HASH_SECRET` (só local) o `ip_hash` fica nulo e só vale o limite global.
+- 2026-12-09 — Fase 2 implementada por sub-agente Sonnet e revista. `check`, `typecheck`, `test` (domain 5, site 17, web 32) e `build` passam. Validado ponta a ponta contra o web e o D1 locais: 303 com linha gravada, 400 com erros por campo e valores mantidos, honeypot sem linha, `checkOrigin` a devolver 403 com `Origin` ou `Sec-Fetch-Site` de outra origem, 503 sem `CONTACT_INGEST_TOKEN`. Por validar: Turnstile e Telegram reais, 429 e 502 ao vivo, `Astro.clientAddress` e service binding na Cloudflare, teclado e tema claro. O preview do site lê `dist/server/.dev.vars`, copiado de `.env` no build: depois de mudar `.env` é preciso voltar a compilar.

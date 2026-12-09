@@ -17,3 +17,10 @@ test("BLOG_WEB_URL accepts https and rejects other protocols", () => {
 	);
 	assert.throws(() => loadEnv({ BLOG_WEB_URL: "ftp://web.example.com" }), /Invalid environment/);
 });
+
+test("contact variables are optional and empty counts as unset", () => {
+	const env = loadEnv({ CONTACT_INGEST_TOKEN: "", TURNSTILE_SITE_KEY: "" });
+	assert.equal(env.CONTACT_INGEST_TOKEN, undefined);
+	assert.equal(env.TURNSTILE_SITE_KEY, undefined);
+	assert.equal(loadEnv({ CONTACT_INGEST_TOKEN: "t" }).CONTACT_INGEST_TOKEN, "t");
+});
