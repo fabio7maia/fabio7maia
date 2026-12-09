@@ -33,3 +33,35 @@ test("rejects a short secret", () => {
 test("rejects an invalid email", () => {
 	assert.equal(envSchema.safeParse({ ...valid, EDITOR_EMAIL: "not-an-email" }).success, false);
 });
+
+const production = {
+	...valid,
+	BETTER_AUTH_URL: "https://web.example.com",
+	TURNSTILE_SECRET_KEY: "turnstile-secret",
+	CONTACT_INGEST_TOKEN: "ingest-token",
+	CONTACT_IP_HASH_SECRET: "h".repeat(32),
+};
+
+test("contact variables are optional on localhost", () => {
+	assert.equal(envSchema.safeParse(valid).success, true);
+});
+
+test("outside localhost the contact secrets are required", () => {
+	assert.equal(envSchema.safeParse(production).success, true);
+	for (const name of ["TURNSTILE_SECRET_KEY", "CONTACT_INGEST_TOKEN", "CONTACT_IP_HASH_SECRET"]) {
+		assert.equal(envSchema.safeParse({ ...production, [name]: undefined }).success, false, name);
+	}
+});
+
+test("rejects a short IP hash secret", () => {
+	assert.equal(envSchema.safeParse({ ...valid, CONTACT_IP_HASH_SECRET: "short" }).success, false);
+});
+
+test("Telegram token and chat are set together", () => {
+	assert.equal(envSchema.safeParse({ ...valid, TELEGRAM_BOT_TOKEN: "t" }).success, false);
+	assert.equal(envSchema.safeParse({ ...valid, TELEGRAM_CHAT_ID: "1" }).success, false);
+	assert.equal(
+		envSchema.safeParse({ ...valid, TELEGRAM_BOT_TOKEN: "t", TELEGRAM_CHAT_ID: "1" }).success,
+		true,
+	);
+});

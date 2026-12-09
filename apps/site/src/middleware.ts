@@ -3,9 +3,14 @@ import { env } from "cloudflare:workers";
 import { loadEnv } from "./env/load.ts";
 
 export const onRequest = defineMiddleware(({ locals }, next) => {
-	locals.blogWebUrl = loadEnv({
+	const parsed = loadEnv({
 		BLOG_WEB_URL: env.BLOG_WEB_URL,
-	}).BLOG_WEB_URL;
+		CONTACT_INGEST_TOKEN: env.CONTACT_INGEST_TOKEN,
+		TURNSTILE_SITE_KEY: env.TURNSTILE_SITE_KEY,
+	});
+	locals.blogWebUrl = parsed.BLOG_WEB_URL;
 	locals.blogWeb = env.BLOG_WEB;
+	locals.contactIngestToken = parsed.CONTACT_INGEST_TOKEN;
+	locals.turnstileSiteKey = parsed.TURNSTILE_SITE_KEY;
 	return next();
 });

@@ -38,3 +38,21 @@ const publishedSummary = z.object({
 });
 export const publishedPostsSchema = z.object({ posts: z.array(publishedSummary) });
 export const publishedPostSchema = z.object({ post: publishedSummary.extend({ markdown }) });
+
+export const contactKinds = ["contacto", "sugestao"] as const;
+export const contactStates = ["nova", "lida", "arquivada"] as const;
+
+export const contactMessageSchema = z.strictObject({
+	name: z.string().trim().min(1).max(120),
+	email: z.string().trim().max(254).pipe(z.email()),
+	kind: z.enum(contactKinds),
+	message: z.string().trim().min(10).max(5_000),
+});
+export const contactSubmissionSchema = contactMessageSchema.extend({
+	turnstileToken: z.string().min(1).max(2_048).optional(),
+	clientIp: z.union([z.ipv4(), z.ipv6()]),
+});
+export const contactInboxActionSchema = z.strictObject({
+	id: z.uuid(),
+	action: z.enum(["mark_read", "mark_new", "archive", "delete", "retry_notification"]),
+});

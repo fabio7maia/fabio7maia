@@ -1,0 +1,171 @@
+---
+import { contactKinds, contactMessageSchema } from "@fabio7maia/domain";
+import { z } from "zod";
+import Icon from "../components/icon.astro";
+import SiteLayout from "../layouts/site-layout.astro";
+import { ContactDeliveryError, submitContact } from "../lib/contact.ts";
+
+const kindLabels = { contacto: "Contacto", sugestao: "Sugestão de artigo" } as const;
+const fieldMessages = {
+	name: "Indica o teu nome (até 120 caracteres).",
+	email: "Indica um endereço de email válido.",
+	kind: "Escolhe um tipo de mensagem.",
+	message: "Escreve uma mensagem com 10 a 5000 caracteres.",
+} as const;
+type Field = keyof typeof fieldMessages;
+const isField = (key: string): key is Field => key in fieldMessages;
+
+Astro.response.headers.set("Cache-Control", "no-store");
+
+const turnstileSiteKey = Astro.locals.turnstileSiteKey;
+let sent = Astro.url.searchParams.get("enviado") === "1";
+let values: Record<Field, string> = { name: "", email: "", kind: "contacto", message: "" };
+let errors: Partial<Record<Field, string>> = {};
+let notice: { kind: "error" | "warning"; text: string } | undefined;
+
+if (Astro.locals.contactIngestToken === undefined) {
+	console.error("CONTACT_INGEST_TOKEN is not configured; the contact form is unavailable");
+	Astro.response.status = 503;
+	notice = {
+		kind: "error",
+		text: "O formulário de contacto está temporariamente indisponível. Tenta mais tarde ou escreve-me no LinkedIn.",
+	};
+} else if (Astro.request.method === "POST") {
+	const form = await Astro.request.formData();
+	const text = (name: string) => {
+		const value = form.get(name);
+		return typeof value === "string" ? value : "";
+	};
+	if (text("website") !== "") {
+		console.warn("Contact form honeypot filled; submission discarded");
+		return Astro.redirect("/contacto?enviado=1", 303);
+	}
+	values = {
+		name: text("name"),
+		email: text("email"),
+		kind: text("kind"),
+		message: text("message"),
+	};
+	const parsed = contactMessageSchema.safeParse(values);
+	if (!parsed.success) {
+		Astro.response.status = 400;
+		for (const key of Object.keys(z.flattenError(parsed.error).fieldErrors)) {
+			if (isField(key)) errors[key] = fieldMessages[key];
+		}
+		notice = { kind: "error", text: "Não foi possível enviar: corrige os campos assinalados." };
+	} else {
+		const turnstileToken = text("cf-turnstile-response");
+		let result: Awaited<ReturnType<typeof submitContact>> | undefined;
+		try {
+			result = await submitContact(Astro.locals, {
+				...parsed.data,
+				clientIp: Astro.clientAddress,
+				...(turnstileToken === "" ? {} : { turnstileToken }),
+			});
+		} catch (error) {
+			if (!(error instanceof ContactDeliveryError && error.status === 502)) throw error;
+			console.error("Contact submission could not be verified upstream", error.message);
+			Astro.response.status = 502;
+			notice = {
+				kind: "error",
+				text: "Não foi possível verificar o envio neste momento. A mensagem não foi enviada; tenta novamente dentro de instantes.",
+			};
+		}
+		if (result?.status === "sent") return Astro.redirect("/contacto?enviado=1", 303);
+		if (result?.status === "invalid") {
+			Astro.response.status = 400;
+			for (const key of Object.keys(result.fields)) {
+				if (isField(key)) errors[key] = fieldMessages[key];
+			}
+			notice = { kind: "error", text: "Não foi possível enviar: corrige os campos assinalados." };
+		} else if (result?.status === "turnstile") {
+			Astro.response.status = 400;
+			notice = {
+				kind: "error",
+				text: "Não foi possível confirmar a verificação anti-spam. Tenta novamente.",
+			};
+		} else if (result?.status === "rate_limited") {
+			Astro.response.status = 429;
+			notice = {
+				kind: "warning",
+				text: "Foram enviadas demasiadas mensagens. Aguarda cerca de uma hora e tenta novamente.",
+			};
+		}
+	}
+}
+if (notice) sent = false;
+const describedBy = (field: Field) => (errors[field] ? `${field}-erro` : undefined);
+const hasForm = Astro.locals.contactIngestToken !== undefined;
+---
+
+<SiteLayout
+	title="Contacto | Fábio Maia"
+	description="Escreve ao Fábio Maia ou sugere um tema para um artigo."
+>
+	<section class="hero shell hero-single" aria-labelledby="contacto-titulo">
+		<div class="contact-layout">
+		<div class="hero-copy contact">
+			<p class="badge"><span class="pulse" aria-hidden="true"></span>Contacto</p>
+			<h1 id="contacto-titulo">Vamos <em>falar</em> <span class="gradient">de ideias.</span></h1>
+			<p class="intro">Escreve-me uma mensagem ou sugere um tema para um próximo artigo. Respondo assim que puder.</p>
+			<ol class="contact-steps mono">
+				<li><span>01</span>Escolhe o tipo: contacto ou sugestão de artigo.</li>
+				<li><span>02</span>A mensagem chega-me diretamente e eu leio-a.</li>
+				<li><span>03</span>Respondo, e as boas sugestões podem virar artigos.</li>
+			</ol>
+		</div>
+		<div class="contact-panel">
+			<div class="form-status" role="status" aria-live="polite" aria-atomic="true">
+				{sent && <p class="notice notice-success">Mensagem enviada. Obrigado, respondo assim que puder.</p>}
+				{notice && <p class={`notice notice-${notice.kind}`}>{notice.text}</p>}
+			</div>
+
+			{hasForm && (
+				<form class="contact-form" method="post" action="/contacto">
+					<div class="field">
+						<label for="name">Nome</label>
+						<input id="name" name="name" type="text" required maxlength="120" autocomplete="name" value={values.name} aria-invalid={errors.name ? "true" : undefined} aria-describedby={describedBy("name")} />
+						{errors.name && <p class="field-error" id="name-erro">{errors.name}</p>}
+					</div>
+					<div class="field">
+						<label for="email">Email</label>
+						<input id="email" name="email" type="email" required maxlength="254" autocomplete="email" value={values.email} aria-invalid={errors.email ? "true" : undefined} aria-describedby={describedBy("email")} />
+						{errors.email && <p class="field-error" id="email-erro">{errors.email}</p>}
+					</div>
+					<div class="field">
+						<label for="kind">Tipo</label>
+						<select id="kind" name="kind" required aria-invalid={errors.kind ? "true" : undefined} aria-describedby={describedBy("kind")}>
+							{contactKinds.map((kind) => (
+								<option value={kind} selected={values.kind === kind}>{kindLabels[kind]}</option>
+							))}
+						</select>
+						{errors.kind && <p class="field-error" id="kind-erro">{errors.kind}</p>}
+					</div>
+					<div class="field">
+						<label for="message">Mensagem</label>
+						<textarea id="message" name="message" required minlength="10" maxlength="5000" rows="7" aria-invalid={errors.message ? "true" : undefined} aria-describedby={describedBy("message")}>{values.message}</textarea>
+						{errors.message && <p class="field-error" id="message-erro">{errors.message}</p>}
+					</div>
+					<div class="field-trap" aria-hidden="true">
+						<label for="website">Website</label>
+						<input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+					</div>
+					{turnstileSiteKey && (
+						<>
+							<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+							<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+						</>
+					)}
+					<p class="privacy">
+						Os dados que indicares servem apenas para responder à tua mensagem: não são partilhados
+						nem usados para marketing. Para pedires a eliminação, contacta-me através do <a href="https://www.linkedin.com/in/fabio7maia/">LinkedIn</a> e os dados são apagados.
+					</p>
+					<div class="actions">
+						<button class="button" type="submit">Enviar mensagem <Icon name="arrow" size={18} /></button>
+					</div>
+				</form>
+			)}
+		</div>
+		</div>
+	</section>
+</SiteLayout>
